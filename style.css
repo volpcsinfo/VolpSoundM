@@ -282,3 +282,34 @@ h1 {
     font-size: 0.75rem;
     color: #64748b;
 }
+
+/* Navegación SEO de idiomas en pie de página y soporte RTL */
+.lang-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.lang-pill {
+    text-decoration: none;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.lang-pill:hover, .lang-pill.active {
+    color: var(--text-main);
+    border-color: var(--accent-primary);
+    background: rgba(56, 189, 248, 0.12);
+}
+
+html[dir="rtl"] .category-title {
+    padding-left: 0;
+    padding-right: 0.25rem;
+}
