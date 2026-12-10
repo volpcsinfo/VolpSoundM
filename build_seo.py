@@ -865,11 +865,42 @@ def hreflang_tags():
     lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE_URL}/">')
     return "\n".join(lines)
 
+
+# Redirección automática por idioma del dispositivo (solo en la raíz /VolpSoundM/)
+AUTO_LANG_SCRIPT = """<script>
+    (function () {
+        try {
+            var supported = %s;
+            if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent)) return;
+            var target = null;
+            var saved = null;
+            try { saved = localStorage.getItem("volpsound_lang"); } catch (e) {}
+            if (saved) {
+                // El usuario ya eligió idioma manualmente: se respeta (incluido inglés)
+                if (saved === "en" || supported.indexOf(saved) === -1) return;
+                target = saved;
+            } else {
+                var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i]).toLowerCase().split("-")[0];
+                    if (code === "en") return;
+                    if (supported.indexOf(code) !== -1) { target = code; break; }
+                }
+            }
+            if (target) {
+                window.location.replace(target + "/" + window.location.search + window.location.hash);
+            }
+        } catch (e) {}
+    })();
+    </script>
+    """
+
 def render_page(lang_code, subpath):
     t = T[lang_code]
     prefix = "" if subpath == "" else "../"
     canonical = f"{BASE_URL}/{subpath}"
     dir_attr = ' dir="rtl"' if lang_code == "ar" else ""
+    auto_lang = (AUTO_LANG_SCRIPT % json.dumps([c for c, _, sp in LANGS if sp])) if subpath == "" else ""
 
     options_html = []
     for code, label, target_sub in LANGS:
@@ -973,7 +1004,7 @@ def render_page(lang_code, subpath):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{prefix}style.css">
+    {auto_lang}<link rel="stylesheet" href="{prefix}style.css">
     <script type="application/ld+json">
 {json_ld}
     </script>
