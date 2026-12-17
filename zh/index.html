@@ -56,7 +56,8 @@
         "https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A",
         "https://music.apple.com/es/artist/volpsound/1885946987",
         "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
-        "https://volpcsinfo.github.io/utilsvolpsound/"
+        "https://volpcsinfo.github.io/utilsvolpsound/",
+        "https://volpcsinfo.github.io/volpsound-hub/"
       ]
     },
     {
@@ -74,7 +75,6 @@
     <div class="background-glow"></div>
 
     <main class="container">
-        <!-- Selector de Idioma con URLs estáticas indexables -->
         <div class="lang-bar">
             <select id="language-selector" aria-label="Select Language">
                 <option value="../" data-lang="en">🇺🇸 English</option>
@@ -96,7 +96,6 @@
             </select>
         </div>
 
-        <!-- Cabecera de Marca -->
         <header class="profile-header">
             <div class="avatar-ring">
                 <img src="../IMG-20260215-WA0001(1).jpg" alt="VolpSound" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
@@ -108,7 +107,6 @@
             <p class="tagline" id="ui-tagline">临床声音疗愈、自然音景与无压缩 WAV 音频</p>
             <p class="bio" id="ui-bio">专为缓解耳鸣、深度睡眠、高度专注及媒体制作而设计的精准频率与无缝无损循环音频。</p>
 
-            <!-- Insignias de Confianza -->
             <div class="trust-badges" id="trust-badges-container">
                 <span class="badge">🎧 无压缩 WAV 音频</span>
                 <span class="badge">🛡️ 安全结账 (Gumroad / Google)</span>
@@ -116,7 +114,6 @@
             </div>
         </header>
 
-        <!-- Contenido pre-renderizado para SEO en ZH -->
         <div id="links-container">
         <section class="category-section">
             <h2 class="category-title">🚀 订阅频道与日常音频工具</h2>
@@ -146,7 +143,7 @@
         <section class="category-section">
             <h2 class="category-title">🛒 Gumroad 官方商店与 WAV 音频包（直接下载）</h2>
             <div class="cards-grid">
-                <a class="link-card featured" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=store_zh" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🛍️</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -156,64 +153,84 @@
                         <p class="card-desc">在官方 Gumroad 商店查看所有无压缩 WAV 音频包与授权选项。</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=free-sampler_zh" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound Free Acoustic Notch &amp; Color Noise Starter Pack (3 Extended WAVs)</span>
+                            <span class="card-tag">免费</span>
+                        </div>
+                        <p class="card-desc">免费入门包，含 3 条声学陷波与彩色噪音的加长 WAV 音轨，可在选购音频包之前先试听。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/all-access?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=all-access_zh" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound All-Access Bundle: Complete Acoustic Notch &amp; Ambient WAV Library (6 Packs • 68 Tracks)</span>
+                            <span class="card-tag">$19.99 USD</span>
+                        </div>
+                        <p class="card-desc">6个音频包合为一套：68条WAV音轨，涵盖声学陷波、氛围、雨声和彩色噪音，享套装价。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=oxpgry_zh" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎚️</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">Extended 3.30-Min Tinnitus Notch Collection (4.0 kHz – 12.0 kHz)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)</span>
+                            <span class="card-tag">$10 USD</span>
                         </div>
-                        <p class="card-desc">覆盖 4.0 kHz – 12.0 kHz 的 3 分 30 秒陷波滤波音频，用于针对性耳鸣掩蔽与缓解。</p>
+                        <p class="card-desc">17 条覆盖 4.0–12.0 kHz、每条 3 分 30 秒的陷波滤波 WAV 音轨，适用于耳鸣掩蔽和声音疗法聆听。</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=flkeeh_zh" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🔔</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">High-Frequency Tinnitus Notch Pack (11.5 kHz &amp; 12.0 kHz)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 11.5 &amp; 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green &amp; Blue Noise)</span>
+                            <span class="card-tag">$4 USD</span>
                         </div>
-                        <p class="card-desc">针对 11.5 kHz 与 12.0 kHz 高频耳鸣设计的陷波音频包。</p>
+                        <p class="card-desc">6 个在 11.5 和 12.0 kHz 设有陷波的 WAV 循环（白噪音、绿噪音、蓝噪音），适合高音调耳鸣。</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/qvncnp" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🧸</div>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=bdhtq_zh" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🔁</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Baby Sleep &amp; Soothing Ambience Pack (WAV)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)</span>
+                            <span class="card-tag">$7 USD</span>
                         </div>
-                        <p class="card-desc">专为安稳睡眠打造的柔和舒缓 WAV 环境音景包。</p>
+                        <p class="card-desc">19 个覆盖 4–11 kHz 的无缝 60 秒陷波滤波 WAV 循环，用于掩蔽和声音疗法聆听。</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=uoymaj_zh" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🌧️</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound 1h &amp; 3h Ambient, Rain &amp; Color Noise WAV Pack (5 Long-Form Tracks)</span>
+                            <span class="card-tag">$9 USD</span>
+                        </div>
+                        <p class="card-desc">5 条 1 小时和 3 小时的长篇 WAV 音轨，包含环境音、雨声和彩色噪音，适合睡眠、学习和背景聆听。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=mlkgtv_zh" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎬</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Extended Ambient &amp; Sleep Soundscapes (3.5 Min Loops)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 3.5-Min Seamless Ambient, Fan, Rain &amp; Color Noise WAV Pack (9 Loops)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">3.5 分钟无缝环境与助眠音轨，非常适合视频剪辑、播客和放松。</p>
+                        <p class="card-desc">9 个 3.5 分钟的无缝 WAV 循环，包含环境音、风扇声、雨声和彩色噪音，适合睡眠、专注、视频和播客。</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🩺</div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <span class="card-title">Clinical Notched Sound Therapy Bundle for Tinnitus Relief</span>
-                            <span class="card-tag">$19 USD</span>
-                        </div>
-                        <p class="card-desc">专为系统性耳鸣声音疗愈打造的临床陷波噪音合集。</p>
-                    </div>
-                </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=wnuwyt_zh" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🌙</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Ultimate Ambient, Sleep &amp; Color Noise Pack</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound Color Noise &amp; Everyday Ambient 60s Loop Pack (12 Seamless WAVs)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">包含环境音景、助眠音频及颜色噪音循环的无压缩 WAV 终极合集。</p>
+                        <p class="card-desc">12 个 60 秒的无缝 WAV 循环，包含彩色噪音和日常环境音，适合专注、放松和睡眠。</p>
                     </div>
                 </a>
             </div>
@@ -253,14 +270,79 @@
                 </a>
             </div>
         </section>
+        <section class="category-section">
+            <h2 class="category-title">📚 耳鸣声音指南</h2>
+            <div class="cards-grid">
+                <a class="link-card" href="guides/pink-vs-brown-noise-tinnitus/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">高频耳鸣选粉红噪音还是棕色噪音？</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">粉红噪音与棕色噪音有什么区别，高音调耳鸣通常更适合哪一种，以及如何在家安全地试听。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-pitch-frequency-at-home/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">在家大致测出耳鸣频率：分步指南</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">谨慎的分步方法，帮助你在家估算耳鸣的大致音高，以及没有听力师时的局限。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/notched-noise-tinnitus-relief/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">耳鸣陷波噪音（Notched Noise）：高频滤波如何运作</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">什么是陷波声音，11.5 kHz 或 12.0 kHz 的滤波器原理，研究怎么说，以及如何负责任地聆听。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-sleep-sound-therapy/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">耳鸣者如何入睡：声音怎样让夜晚更轻松</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">为什么睡前耳鸣更明显，如何用轻柔的背景声音睡得更安稳，以及需要避免的设置误区。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-masking-volume-guide/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">耳鸣掩蔽声音应该多大声？</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">了解“混合点”，为什么掩蔽声音不应比耳鸣更响，以及让声音疗法保持舒适和安全的简单检查方法。</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/wav-vs-streaming-tinnitus-sound/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">耳鸣声音疗法用 WAV 还是流媒体？</span>
+                            <span class="card-tag">阅读指南</span>
+                        </div>
+                        <p class="card-desc">比较未压缩 WAV、Apple Music、YouTube 和蓝牙在声音疗法中的表现，并提供干净播放高频的实用建议。</p>
+                    </div>
+                </a>
+            </div>
+        </section>
         </div>
 
-        <!-- Redes Sociales y Enlaces de Idioma rastreables -->
         <footer class="social-footer">
             <p class="social-title" id="ui-social-title">直达入口与官方频道</p>
             <div id="social-container" class="social-links">
                 <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=store_zh" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/volpsound-hub/zh/gumroad/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=hub_zh" target="_blank" rel="noopener noreferrer">VolpSound Hub</a>
                 <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener noreferrer">App Android</a>
                 <a class="social-btn" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A" target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -269,6 +351,7 @@
             <nav class="lang-footer-nav" aria-label="Languages">
                 <a href="../" hreflang="en" class="lang-pill">🇺🇸 English</a> <a href="../es/" hreflang="es" class="lang-pill">🇪🇸 Español</a> <a href="../de/" hreflang="de" class="lang-pill">🇩🇪 Deutsch</a> <a href="../fr/" hreflang="fr" class="lang-pill">🇫🇷 Français</a> <a href="../it/" hreflang="it" class="lang-pill">🇮🇹 Italiano</a> <a href="../pt/" hreflang="pt" class="lang-pill">🇧🇷 Português</a> <a href="../ja/" hreflang="ja" class="lang-pill">🇯🇵 日本語</a> <a href="../ko/" hreflang="ko" class="lang-pill">🇰🇷 한국어</a> <a href="../ar/" hreflang="ar" class="lang-pill">🇸🇦 العربية</a> <a href="../tr/" hreflang="tr" class="lang-pill">🇹🇷 Türkçe</a> <a href="../ru/" hreflang="ru" class="lang-pill">🇷🇺 Русский</a> <a href="../nl/" hreflang="nl" class="lang-pill">🇳🇱 Nederlands</a> <a href="../el/" hreflang="el" class="lang-pill">🇬🇷 Ελληνικά</a> <a href="../hi/" hreflang="hi" class="lang-pill">🇮🇳 हिन्दी</a> <a href="../zh/" hreflang="zh" class="lang-pill active">🇨🇳 简体中文</a> <a href="../sv/" hreflang="sv" class="lang-pill">🇸🇪 Svenska</a>
             </nav>
+            <p class="home-disclaimer">用于放松、专注和声音遮蔽的功能性音频。它不是医疗器械，也不能替代专业诊疗。请将音量调低。</p>
             <p class="copyright" id="ui-copyright">© 2026 VolpSound Audio. 保留所有权利。</p>
         </footer>
     </main>

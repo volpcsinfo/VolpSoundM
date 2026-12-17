@@ -1,9 +1,12 @@
 import os
 import json
 import html
+from products_data import PRODUCTS, apply_products
+from guides_content import (GUIDE_LANGS, GUIDE_DATE, GUIDE_META, GUIDE_SLUGS, UI as GUIDE_UI, A as GUIDES)
 
 BASE_URL = "https://volpcsinfo.github.io/VolpSoundM"
 UTILS_BASE = "https://volpcsinfo.github.io/utilsvolpsound"
+HUB_BASE = "https://volpcsinfo.github.io/volpsound-hub"
 
 LANGS = [('en', '🇺🇸 English', ''), ('es', '🇪🇸 Español', 'es/'), ('de', '🇩🇪 Deutsch', 'de/'), ('fr', '🇫🇷 Français', 'fr/'), ('it', '🇮🇹 Italiano', 'it/'), ('pt', '🇧🇷 Português', 'pt/'), ('ja', '🇯🇵 日本語', 'ja/'), ('ko', '🇰🇷 한국어', 'ko/'), ('ar', '🇸🇦 العربية', 'ar/'), ('tr', '🇹🇷 Türkçe', 'tr/'), ('ru', '🇷🇺 Русский', 'ru/'), ('nl', '🇳🇱 Nederlands', 'nl/'), ('el', '🇬🇷 Ελληνικά', 'el/'), ('hi', '🇮🇳 हिन्दी', 'hi/'), ('zh', '🇨🇳 简体中文', 'zh/'), ('sv', '🇸🇪 Svenska', 'sv/')]
 
@@ -15,7 +18,6 @@ URLS = {
     "apple": "https://music.apple.com/es/artist/volpsound/1885946987",
     "gNotchExt": "https://volpsound.gumroad.com/l/oxpgry",
     "gHighFreq": "https://volpsound.gumroad.com/l/flkeeh",
-    "gBabySleep": "https://volpsound.gumroad.com/l/qvncnp",
     "gExtAmbient": "https://volpsound.gumroad.com/l/mlkgtv",
     "gClinical": "https://volpsound.gumroad.com/l/bdhtq",
     "gUltimate": "https://volpsound.gumroad.com/l/wnuwyt",
@@ -23,12 +25,61 @@ URLS = {
     "utilsEs": "https://volpcsinfo.github.io/utilsvolpsound/es/?utm_source=volpsoundm&utm_medium=hub&utm_campaign=cross_link"
 }
 
+# ── Ecosistema: textos de captación y aviso (16 idiomas) ──
+FREE_LABEL = {'ar': 'حزمة عيّنة WAV مجانية (Gumroad)',
+ 'de': 'Kostenloses WAV-Starterpaket (Gumroad)',
+ 'el': 'Δωρεάν πακέτο δείγματος WAV (Gumroad)',
+ 'en': 'Free WAV sample pack (Gumroad)',
+ 'es': 'Pack de muestra WAV gratis (Gumroad)',
+ 'fr': "Pack d'essai WAV gratuit (Gumroad)",
+ 'hi': 'मुफ़्त WAV सैंपल पैक (Gumroad)',
+ 'it': 'Pack di prova WAV gratuito (Gumroad)',
+ 'ja': '無料WAVサンプルパック（Gumroad）',
+ 'ko': '무료 WAV 샘플 팩 (Gumroad)',
+ 'nl': 'Gratis WAV-proefpakket (Gumroad)',
+ 'pt': 'Pack de amostra WAV grátis (Gumroad)',
+ 'ru': 'Бесплатный WAV-пакет для пробы (Gumroad)',
+ 'sv': 'Gratis WAV-provpaket (Gumroad)',
+ 'tr': 'Ücretsiz WAV örnek paketi (Gumroad)',
+ 'zh': '免费WAV试用包（Gumroad）'}
+DISC = {'ar': 'صوت وظيفي للاسترخاء والتركيز وحجب الأصوات. ليس جهازًا طبيًا ولا يغني عن الرعاية المتخصصة. أبقِ مستوى الصوت منخفضًا.',
+ 'de': 'Funktionales Audio für Entspannung, Fokus und Klangmaskierung. Kein Medizinprodukt und kein Ersatz für professionelle Betreuung. Lautstärke niedrig halten.',
+ 'el': 'Λειτουργικός ήχος για χαλάρωση, συγκέντρωση και συγκάλυψη ήχων. Δεν είναι ιατρική συσκευή και δεν αντικαθιστά την επαγγελματική φροντίδα. Κρατήστε χαμηλή την ένταση.',
+ 'en': 'Functional audio for relaxation, focus and sound masking. Not a medical device; it does not replace professional care. Keep the volume low.',
+ 'es': 'Audio funcional para relajación, enfoque y enmascaramiento sonoro. No es un dispositivo médico ni sustituye la atención profesional. Mantén el volumen bajo.',
+ 'fr': "Audio fonctionnel pour la détente, la concentration et le masquage sonore. Ce n'est pas un dispositif médical et ne remplace pas un suivi professionnel. Gardez un volume bas.",
+ 'hi': 'आराम, फ़ोकस और साउंड मास्किंग के लिए फ़ंक्शनल ऑडियो। यह चिकित्सा उपकरण नहीं है और पेशेवर देखभाल का विकल्प नहीं है। आवाज़ कम रखें।',
+ 'it': "Audio funzionale per rilassamento, concentrazione e mascheramento sonoro. Non è un dispositivo medico e non sostituisce l'assistenza professionale. Tieni il volume basso.",
+ 'ja': 'リラックス・集中・サウンドマスキングのための機能性オーディオです。医療機器ではなく、専門的なケアの代わりにはなりません。音量は小さめにしてください。',
+ 'ko': '휴식, 집중, 사운드 마스킹을 위한 기능성 오디오입니다. 의료기기가 아니며 전문적인 진료를 대체하지 않습니다. 볼륨은 낮게 유지하세요.',
+ 'nl': 'Functionele audio voor ontspanning, focus en geluidsmaskering. Geen medisch hulpmiddel en geen vervanging voor professionele zorg. Houd het volume laag.',
+ 'pt': 'Áudio funcional para relaxamento, foco e mascaramento sonoro. Não é um dispositivo médico nem substitui acompanhamento profissional. Mantenha o volume baixo.',
+ 'ru': 'Функциональное аудио для расслабления, концентрации и звукового маскирования. Это не медицинское устройство и не заменяет профессиональную помощь. Держите громкость низкой.',
+ 'sv': 'Funktionellt ljud för avslappning, fokus och ljudmaskering. Inte en medicinteknisk produkt och ersätter inte professionell vård. Håll volymen låg.',
+ 'tr': 'Rahatlama, odaklanma ve ses maskeleme için işlevsel ses. Tıbbi cihaz değildir ve profesyonel bakımın yerini tutmaz. Ses seviyesini düşük tutun.',
+ 'zh': '用于放松、专注和声音遮蔽的功能性音频。它不是医疗器械，也不能替代专业诊疗。请将音量调低。'}
+
+def home_utm(url, lang_code, medium="home"):
+    """Añade UTM a los enlaces de Gumroad de la home (campaña = producto_idioma)."""
+    if "gumroad.com" not in url:
+        return url
+    slug = url.rstrip("/").split("/")[-1] if "/l/" in url else "store"
+    if "/l/" not in url:
+        url = url.rstrip("/") + "/"
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source=volpsoundm&utm_medium={medium}&utm_campaign={slug}_{lang_code}"
+
+def hub_url(lang_code, page="gumroad", medium="home"):
+    sub = next(sp for c, _, sp in LANGS if c == lang_code)
+    return f"{HUB_BASE}/{sub}{page}/?utm_source=volpsoundm&utm_medium={medium}&utm_campaign=hub_{lang_code}"
+
+
 T = {
     "en": {
-        "pageTitle": "VolpSound | Sound Therapy, WAV Audio & Official App",
-        "metaDesc": "Uncompressed WAV audio for tinnitus relief, deep sleep, focus, and content creators.",
-        "tagline": "Clinical Sound Therapy, Soundscapes & Uncompressed WAV Audio",
-        "bio": "Precision frequencies and seamless uncompressed loops engineered for tinnitus relief, deep sleep, focus, and media production.",
+        "pageTitle": "VolpSound | Sound Masking, WAV Audio & Official App",
+        "metaDesc": "Uncompressed WAV audio for sound masking, deep sleep, focus, and content creators. Free sample pack included.",
+        "tagline": "Functional Sound Masking, Soundscapes & Uncompressed WAV Audio",
+        "bio": "Precision frequencies and seamless uncompressed loops designed for sound masking, deep sleep, focus, and media production.",
         "badges": [
             "🎧 Uncompressed WAV Audio",
             "🛡️ Secure Checkout (Gumroad / Google)",
@@ -44,9 +95,9 @@ T = {
             "🎵 Music Streaming Platforms"
         ],
         "ytMainTitle": "Subscribe to VolpSound on YouTube",
-        "ytMainDesc": "Join 11-hour sound therapy sessions, black-screen sleep loops, tinnitus masking, and deep focus frequencies.",
+        "ytMainDesc": "Join 11-hour sleep and focus sessions, black-screen sleep loops, sound masking, and deep focus frequencies.",
         "appTitle": "VolpSound Audio Generator (Android App)",
-        "appDesc": "Generate custom therapeutic frequencies, color noises, and ambient soundscapes on your phone via Google Play.",
+        "appDesc": "Generate custom frequencies, color noises, and ambient soundscapes on your phone via Google Play.",
         "storeTitle": "Explore Full WAV Store on Gumroad",
         "storeDesc": "Browse all uncompressed WAV packs and licensing options in our official Gumroad storefront.",
         "spDesc": "Stream our soundscapes and relaxation tracks continuously on Spotify.",
@@ -61,9 +112,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Focused high-frequency notch audio targeting 11.5 kHz and 12.0 kHz tonal ringing.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Gentle, soothing WAV soundscapes and calming ambience crafted for restful sleep.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Extended 3.5-minute seamless ambient and sleep tracks, ideal for video editing, podcasts, and relaxation.",
         "tExtAmbient": "$16 USD",
@@ -75,10 +123,10 @@ T = {
         "tUltimate": "$12 USD"
     },
     "es": {
-        "pageTitle": "VolpSound | Terapia de Sonido, Audio WAV y App Oficial",
-        "metaDesc": "Audio WAV sin compresión para alivio de tinnitus, sueño profundo, enfoque y creadores de contenido.",
-        "tagline": "Terapia de Sonido Clínica, Paisajes Sonoros & Audio WAV",
-        "bio": "Frecuencias de precisión y bucles limpios sin compresión diseñados para el alivio del tinnitus, descanso profundo, enfoque y producción multimedia.",
+        "pageTitle": "VolpSound | Enmascaramiento Sonoro, Audio WAV y App Oficial",
+        "metaDesc": "Audio WAV sin compresión para enmascaramiento sonoro, sueño profundo, enfoque y creadores de contenido. Incluye pack de muestra gratis.",
+        "tagline": "Audio Funcional, Paisajes Sonoros & Audio WAV",
+        "bio": "Frecuencias de precisión y bucles limpios sin compresión diseñados para el enmascaramiento sonoro, descanso profundo, enfoque y producción multimedia.",
         "badges": [
             "🎧 Audio WAV Sin Compresión",
             "🛡️ Pago Seguro (Gumroad / Google)",
@@ -94,9 +142,9 @@ T = {
             "🎵 Plataformas de Streaming Musical"
         ],
         "ytMainTitle": "Suscríbete a VolpSound en YouTube",
-        "ytMainDesc": "Accede a sesiones de terapia sonora de 11 horas, pantalla negra para dormir, enmascaramiento de tinnitus y enfoque profundo.",
+        "ytMainDesc": "Accede a sesiones de 11 horas para dormir y concentrarte, pantalla negra para dormir, enmascaramiento sonoro y enfoque profundo.",
         "appTitle": "Generador de Audio VolpSound (App Android)",
-        "appDesc": "Crea frecuencias terapéuticas, ruidos de color y ambientes personalizados desde tu móvil en Google Play.",
+        "appDesc": "Crea frecuencias, ruidos de color y ambientes personalizados desde tu móvil en Google Play.",
         "storeTitle": "Ver Toda la Tienda WAV en Gumroad",
         "storeDesc": "Explora todos los paquetes de audio WAV sin compresión y licencias en nuestra tienda oficial de Gumroad.",
         "spDesc": "Escucha nuestros paisajes sonoros y pistas de relajación en streaming continuo en Spotify.",
@@ -111,9 +159,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Paquete de muesca de alta frecuencia enfocado en pitidos agudos de 11.5 kHz y 12.0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Ambientes suaves y relajantes en WAV pensados para acompañar el descanso y el sueño.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Pistas extendidas de 3.5 minutos sin cortes abruptos, ideales para edición de video, podcasts y relajación.",
         "tExtAmbient": "$16 USD",
@@ -161,9 +206,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Hochfrequenz-Notch-Paket speziell für 11,5 kHz und 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Sanfte WAV-Klangwelten und beruhigende Umgebungen für erholsamen Schlaf.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Erweiterte 3,5-Minuten-Tracks ohne harte Schnitte, ideal für Videos, Podcasts und Entspannung.",
         "tExtAmbient": "$16 USD",
@@ -211,9 +253,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Pack haute fréquence ciblant les sifflements à 11,5 kHz et 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Ambiances WAV douces et apaisantes conçues pour favoriser un sommeil paisible.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Pistes étendues de 3,5 minutes sans coupure, idéales pour le montage vidéo, podcasts et détente.",
         "tExtAmbient": "$16 USD",
@@ -261,9 +300,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Pacchetto notch ad alta frequenza mirato a 11,5 kHz e 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Ambienti sonori WAV dolci e rilassanti pensati per il riposo e il sonno.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Tracce estese da 3,5 minuti senza tagli bruschi, ideali per montaggio video, podcast e relax.",
         "tExtAmbient": "$16 USD",
@@ -311,9 +347,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Pacote notch de alta frequência focado em 11,5 kHz e 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Ambientes WAV suaves e relaxantes pensados para o sono e descanso.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Faixas estendidas de 3,5 minutos sem cortes bruscos, ideais para edição de vídeo, podcasts e relaxamento.",
         "tExtAmbient": "$16 USD",
@@ -361,9 +394,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "11.5kHzおよび12.0kHzの高音域耳鳴りに特化したノッチパック。",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "穏やかな眠りとリラックスのためのやさしいWAV環境音パック。",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "動画編集やポッドキャスト、リラックスに最適な3.5分拡張トラック。",
         "tExtAmbient": "$16 USD",
@@ -411,9 +441,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "11.5kHz 및 12.0kHz 고주파 이명을 겨냥한 노치 팩.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "편안한 수면과 휴식을 위한 부드러운 WAV 앰비언스 팩.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "영상 편집, 팟캐스트 및 휴식에 이상적인 3.5분 확장 트랙.",
         "tExtAmbient": "$16 USD",
@@ -461,9 +488,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "حزمة مرشح عالي التردد تستهدف طنين الأذن الحاد عند 11.5 و12.0 كيلوهرتز.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "أجواء صوتية هادئة بصيغة WAV مصممة للنوم المريح والاسترخاء.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "مقاطع محيطية ونوم ممتدة لمدة 3.5 دقيقة مثالية للمونتاج والبودكاست والاسترخاء.",
         "tExtAmbient": "$16 USD",
@@ -511,9 +535,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "11.5 kHz ve 12.0 kHz tiz çınlamayı hedefleyen yüksek frekanslı çentik paketi.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Dinlendirici uyku için hazırlanmış yumuşak ve sakinleştirici WAV ortam sesleri.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Video kurgu, podcast ve rahatlama için ideal 3,5 dakikalık kesintisiz ortam ve uyku parçaları.",
         "tExtAmbient": "$16 USD",
@@ -561,9 +582,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Высокочастотный режекторный пакет для звона на частотах 11.5 кГц и 12.0 кГц.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Мягкие успокаивающие звуковые ландшафты WAV для спокойного сна.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Бесшовные треки по 3,5 минуты для видеомонтажа, подкастов и отдыха.",
         "tExtAmbient": "$16 USD",
@@ -611,9 +629,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Hoogfrequent notch-pakket gericht op hoge pieptonen van 11,5 kHz en 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Zachte, rustgevende WAV-soundscapes voor een diepe en kalme nachtrust.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Naadloze ambient- en slaaptracks van 3,5 minuten, ideaal voor videobewerking, podcasts en ontspanning.",
         "tExtAmbient": "$16 USD",
@@ -661,9 +676,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Πακέτο υψηλών συχνοτήτων εστιασμένο σε εμβοές 11.5 kHz και 12.0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Απαλά και χαλαρωτικά ηχοτοπία WAV σχεδιασμένα για ήρεμο ύπνο.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Συνεχή κομμάτια 3,5 λεπτών, ιδανικά για επεξεργασία βίντεο, podcast και χαλάρωση.",
         "tExtAmbient": "$16 USD",
@@ -711,9 +723,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "11.5 kHz और 12.0 kHz की तीखी घंटी जैसी आवाज़ के लिए उच्च-फ़्रीक्वेंसी नॉच पैक।",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "आरामदायक नींद के लिए तैयार किए गए सौम्य और शांत WAV साउंडस्केप्स।",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "वीडियो एडिटिंग, पॉडकास्ट और रिलैक्सेशन के लिए आदर्श 3.5 मिनट के निर्बाध ट्रैक।",
         "tExtAmbient": "$16 USD",
@@ -761,9 +770,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "针对 11.5 kHz 与 12.0 kHz 高频耳鸣设计的陷波音频包。",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "专为安稳睡眠打造的柔和舒缓 WAV 环境音景包。",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "3.5 分钟无缝环境与助眠音轨，非常适合视频剪辑、播客和放松。",
         "tExtAmbient": "$16 USD",
@@ -811,9 +817,6 @@ T = {
         "pHighFreq": "High-Frequency Tinnitus Notch Pack (11.5 kHz & 12.0 kHz)",
         "dHighFreq": "Högfrekvent notch-paket riktat mot pipande toner vid 11,5 kHz och 12,0 kHz.",
         "tHighFreq": "$12 USD",
-        "pBabySleep": "VolpSound: Baby Sleep & Soothing Ambience Pack (WAV)",
-        "dBabySleep": "Mjuka, rogivande WAV-ljudlandskap skapade för en vilsam sömn.",
-        "tBabySleep": "$12 USD",
         "pExtAmbient": "VolpSound: Extended Ambient & Sleep Soundscapes (3.5 Min Loops)",
         "dExtAmbient": "Sömlösa ambient- och sömnspår på 3,5 minuter, perfekta för videoredigering, poddar och avkoppling.",
         "tExtAmbient": "$16 USD",
@@ -825,6 +828,8 @@ T = {
         "tUltimate": "$12 USD"
     }
 }
+
+apply_products(T, URLS)
 
 def build_categories(t):
     return [
@@ -839,12 +844,9 @@ def build_categories(t):
             "titulo": t["sec"][1],
             "items": [
                 {"titulo": t["storeTitle"], "desc": t["storeDesc"], "url": URLS["gumroadStore"], "tag": t["storeTag"], "icon": "🛍️", "featured": True},
-                {"titulo": t["pNotchExt"], "desc": t["dNotchExt"], "url": URLS["gNotchExt"], "tag": t["tNotchExt"], "icon": "🎚️"},
-                {"titulo": t["pHighFreq"], "desc": t["dHighFreq"], "url": URLS["gHighFreq"], "tag": t["tHighFreq"], "icon": "🔔"},
-                {"titulo": t["pBabySleep"], "desc": t["dBabySleep"], "url": URLS["gBabySleep"], "tag": t["tBabySleep"], "icon": "🧸"},
-                {"titulo": t["pExtAmbient"], "desc": t["dExtAmbient"], "url": URLS["gExtAmbient"], "tag": t["tExtAmbient"], "icon": "🎬"},
-                {"titulo": t["pClinical"], "desc": t["dClinical"], "url": URLS["gClinical"], "tag": t["tClinical"], "icon": "🩺"},
-                {"titulo": t["pUltimate"], "desc": t["dUltimate"], "url": URLS["gUltimate"], "tag": t["tUltimate"], "icon": "🌙"},
+            ] + [
+                {"titulo": t["p" + k], "desc": t["d" + k], "url": URLS["g" + k], "tag": t["t" + k], "icon": PRODUCTS[k][3], "featured": k == "Free"}
+                for k in PRODUCTS
             ],
         },
         {
@@ -921,7 +923,7 @@ def render_page(lang_code, subpath):
         cards = []
         for it in cat["items"]:
             feat_cls = " featured" if it.get("featured") else ""
-            cards.append(f"""                <a class="link-card{feat_cls}" href="{html.escape(it['url'])}" target="_blank" rel="noopener noreferrer">
+            cards.append(f"""                <a class="link-card{feat_cls}" href="{html.escape(home_utm(it['url'], lang_code))}" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">{it['icon']}</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -938,9 +940,13 @@ def render_page(lang_code, subpath):
             </div>
         </section>""")
 
+    if lang_code in GUIDE_LANGS:
+        sections_html.append(render_home_guides(lang_code))
+
     socials = [
         ("YouTube", URLS["youtubeSub"]),
-        ("Gumroad", URLS["gumroadStore"]),
+        ("Gumroad", home_utm(URLS["gumroadStore"], lang_code, "social")),
+        ("VolpSound Hub", hub_url(lang_code, "gumroad", "social")),
         ("App Android", URLS["app"]),
         ("Apple Music", URLS["apple"]),
         ("Spotify", URLS["spotify"]),
@@ -965,7 +971,8 @@ def render_page(lang_code, subpath):
                     URLS["spotify"],
                     URLS["apple"],
                     URLS["app"],
-                    f"{UTILS_BASE}/"
+                    f"{UTILS_BASE}/",
+                    f"{HUB_BASE}/"
                 ]
             },
             {
@@ -1047,6 +1054,7 @@ def render_page(lang_code, subpath):
             <nav class="lang-footer-nav" aria-label="Languages">
                 {' '.join(lang_pills)}
             </nav>
+            <p class="home-disclaimer">{html.escape(DISC.get(lang_code, DISC["en"]))}</p>
             <p class="copyright" id="ui-copyright">{html.escape(t['copy'])}</p>
         </footer>
     </main>
@@ -1055,6 +1063,200 @@ def render_page(lang_code, subpath):
 </body>
 </html>
 """
+
+
+# ───────────────────────── GUÍAS (artículos SEO) ─────────────────────────
+def guide_lang_sub(code):
+    return next(sp for c, _, sp in LANGS if c == code)
+
+def guide_url(code, slug):
+    return f"{BASE_URL}/{guide_lang_sub(code)}guides/{slug}/"
+
+def guide_utm(url, slug, code, medium="guide"):
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}utm_source=volpsoundm&utm_medium={medium}&utm_campaign={GUIDE_META[slug]['utm']}_{code}"
+
+def render_home_guides(lang_code):
+    ui = GUIDE_UI[lang_code]
+    cards = []
+    for slug in GUIDE_SLUGS:
+        g = GUIDES[lang_code][slug]
+        cards.append(f"""                <a class="link-card" href="guides/{slug}/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">{html.escape(g['h1'])}</span>
+                            <span class="card-tag">{html.escape(ui['read'])}</span>
+                        </div>
+                        <p class="card-desc">{html.escape(g['desc'])}</p>
+                    </div>
+                </a>""")
+    return f"""        <section class="category-section">
+            <h2 class="category-title">{html.escape(ui['homeSec'])}</h2>
+            <div class="cards-grid">
+{chr(10).join(cards)}
+            </div>
+        </section>"""
+
+def guide_hreflang(slug):
+    lines = [f'    <link rel="alternate" hreflang="{c}" href="{guide_url(c, slug)}">' for c in GUIDE_LANGS]
+    lines.append(f'    <link rel="alternate" hreflang="x-default" href="{guide_url("en", slug)}">')
+    return "\n".join(lines)
+
+def render_guide(lang_code, slug):
+    sub = guide_lang_sub(lang_code)
+    prefix = "../../" if sub == "" else "../../../"
+    g = GUIDES[lang_code][slug]
+    ui = GUIDE_UI[lang_code]
+    meta = GUIDE_META[slug]
+    t = T[lang_code]
+    canonical = guide_url(lang_code, slug)
+    img = f"{BASE_URL}/IMG-20260215-WA0001(1).jpg"
+    e = html.escape
+
+    body = [f"<p class=\"lead\">{e(g['intro'])}</p>"]
+    for h2, paras, bullets in g["secs"]:
+        body.append(f"<h2>{e(h2)}</h2>")
+        body.extend(f"<p>{e(p)}</p>" for p in paras)
+        if bullets:
+            body.append("<ul>" + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>")
+    body_html = "\n            ".join(body)
+
+    apple = guide_utm(URLS["apple"], slug, lang_code)
+    gum = guide_utm(URLS[meta["gum"]], slug, lang_code)
+    free = guide_utm(URLS["gFree"], slug, lang_code, medium="guide_free")
+    yt = guide_utm(URLS["youtubeSub"], slug, lang_code)
+    hub = guide_utm(f"{BASE_URL}/{sub}", slug, lang_code)
+
+    lang_links = " ".join(
+        f'<a class="lang-pill{" active" if c == lang_code else ""}" hreflang="{c}" href="{prefix}{guide_lang_sub(c)}guides/{slug}/">{e(lbl)}</a>'
+        for c, lbl, _ in LANGS if c in GUIDE_LANGS
+    )
+    more = "".join(
+        f'<li><a href="{prefix}{sub}guides/{s}/">{e(GUIDES[lang_code][s]["h1"])}</a></li>'
+        for s in GUIDE_SLUGS if s != slug
+    )
+
+    json_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": g["h1"],
+                "description": g["desc"],
+                "inLanguage": lang_code,
+                "datePublished": GUIDE_DATE,
+                "dateModified": GUIDE_DATE,
+                "mainEntityOfPage": canonical,
+                "image": img,
+                "author": {"@type": "Organization", "name": "VolpSound", "url": f"{BASE_URL}/"},
+                "publisher": {"@type": "Organization", "name": "VolpSound", "logo": {"@type": "ImageObject", "url": img}},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "VolpSound", "item": f"{BASE_URL}/{sub}"},
+                    {"@type": "ListItem", "position": 2, "name": g["h1"], "item": canonical},
+                ],
+            },
+        ],
+    }, ensure_ascii=False, indent=2)
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang_code}"{' dir="rtl"' if lang_code == "ar" else ""}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{e(g['title'])}</title>
+    <meta name="description" content="{e(g['desc'])}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{canonical}">
+{guide_hreflang(slug)}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="VolpSound">
+    <meta property="og:title" content="{e(g['title'])}">
+    <meta property="og:description" content="{e(g['desc'])}">
+    <meta property="og:url" content="{canonical}">
+    <meta property="og:image" content="{img}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{e(g['title'])}">
+    <meta name="twitter:description" content="{e(g['desc'])}">
+    <meta name="twitter:image" content="{img}">
+    <link rel="icon" type="image/jpeg" href="{prefix}IMG-20260215-WA0001(1).jpg">
+    <link rel="apple-touch-icon" href="{prefix}IMG-20260215-WA0001(1).jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{prefix}style.css">
+    <script type="application/ld+json">
+{json_ld}
+    </script>
+</head>
+<body>
+    <div class="background-glow"></div>
+    <main class="container">
+        <article class="guide">
+            <a class="guide-back" href="{prefix}{sub}">{e(ui['home'])}</a>
+            <h1 class="guide-title">{e(g['h1'])}</h1>
+            <p class="guide-meta">VolpSound · <time datetime="{GUIDE_DATE}">{e(ui['published'])}</time></p>
+            {body_html}
+
+            <aside class="guide-cta">
+                <h2>{e(ui['ctaH'])}</h2>
+                <p>{e(ui['ctaP'])}</p>
+                <p class="guide-product"><strong>{e(t[meta['pt']])}</strong><br>{e(t[meta['pd']])}</p>
+                <div class="guide-buttons">
+                    <a class="guide-btn primary" href="{e(free)}" target="_blank" rel="noopener noreferrer">🎁 {e(FREE_LABEL.get(lang_code, FREE_LABEL['en']))}</a>
+                    <a class="guide-btn" href="{e(gum)}" target="_blank" rel="noopener noreferrer">🛒 {e(ui['gum'])}</a>
+                    <a class="guide-btn" href="{e(apple)}" target="_blank" rel="noopener noreferrer">🍎 {e(ui['apple'])}</a>
+                    <a class="guide-btn" href="{e(yt)}" target="_blank" rel="noopener noreferrer">📺 {e(ui['yt'])}</a>
+                    <a class="guide-btn" href="{e(hub)}">🎧 {e(ui['hub'])}</a>
+                </div>
+            </aside>
+
+            <aside class="guide-disclaimer">
+                <strong>{e(ui['discH'])}.</strong> {e(ui['disc'])}
+            </aside>
+
+            <nav class="guide-more" aria-label="{e(ui['more'])}">
+                <h2>{e(ui['more'])}</h2>
+                <ul>{more}</ul>
+                <p class="guide-langs">{e(ui['readIn'])}</p>
+                <div class="lang-footer-nav">{lang_links}</div>
+            </nav>
+        </article>
+        <footer class="social-footer"><p class="copyright">{e(t['copy'])}</p></footer>
+    </main>
+</body>
+</html>
+"""
+
+def build_guides():
+    count = 0
+    for code in GUIDE_LANGS:
+        sub = guide_lang_sub(code)
+        for slug in GUIDE_SLUGS:
+            out_dir = os.path.join(sub, "guides", slug) if sub else os.path.join("guides", slug)
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(render_guide(code, slug))
+            count += 1
+    return count
+
+def guide_sitemap_entries():
+    out = []
+    for slug in GUIDE_SLUGS:
+        alts = "\n".join(
+            f'    <xhtml:link rel="alternate" hreflang="{c}" href="{guide_url(c, slug)}"/>' for c in GUIDE_LANGS
+        ) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{guide_url("en", slug)}"/>'
+        for code in GUIDE_LANGS:
+            out.append(f"""  <url>
+    <loc>{guide_url(code, slug)}</loc>
+{alts}
+    <lastmod>{GUIDE_DATE}</lastmod>
+    <priority>0.8</priority>
+  </url>""")
+    return out
 
 def build_sitemap():
     alt_block = []
@@ -1072,6 +1274,8 @@ def build_sitemap():
     <priority>{prio}</priority>
   </url>""")
 
+    urls_xml.extend(guide_sitemap_entries())
+
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {chr(10).join(urls_xml)}
@@ -1087,4 +1291,5 @@ if __name__ == "__main__":
             f.write(render_page(code, subpath))
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write(build_sitemap())
-    print("Regenerated all 16 language pages and sitemap.xml")
+    n_guides = build_guides()
+    print(f"Regenerated all 16 language pages, {n_guides} guide pages and sitemap.xml")
