@@ -56,7 +56,8 @@
         "https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A",
         "https://music.apple.com/es/artist/volpsound/1885946987",
         "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
-        "https://volpcsinfo.github.io/utilsvolpsound/"
+        "https://volpcsinfo.github.io/utilsvolpsound/",
+        "https://volpcsinfo.github.io/volpsound-hub/"
       ]
     },
     {
@@ -74,7 +75,6 @@
     <div class="background-glow"></div>
 
     <main class="container">
-        <!-- Selector de Idioma con URLs estáticas indexables -->
         <div class="lang-bar">
             <select id="language-selector" aria-label="Select Language">
                 <option value="../" data-lang="en">🇺🇸 English</option>
@@ -96,7 +96,6 @@
             </select>
         </div>
 
-        <!-- Cabecera de Marca -->
         <header class="profile-header">
             <div class="avatar-ring">
                 <img src="../IMG-20260215-WA0001(1).jpg" alt="VolpSound" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
@@ -108,7 +107,6 @@
             <p class="tagline" id="ui-tagline">Κλινική Ηχοθεραπεία, Ηχοτοπία &amp; Ασυμπίεστος Ήχος WAV</p>
             <p class="bio" id="ui-bio">Συχνότητες ακριβείας και συνεχείς ασυμπίεστοι βρόχοι για ανακούφιση εμβοών, βαθύ ύπνο, εστίαση και παραγωγή πολυμέσων.</p>
 
-            <!-- Insignias de Confianza -->
             <div class="trust-badges" id="trust-badges-container">
                 <span class="badge">🎧 Ασυμπίεστος Ήχος WAV</span>
                 <span class="badge">🛡️ Ασφαλής Πληρωμή (Gumroad / Google)</span>
@@ -116,7 +114,6 @@
             </div>
         </header>
 
-        <!-- Contenido pre-renderizado para SEO en EL -->
         <div id="links-container">
         <section class="category-section">
             <h2 class="category-title">🚀 Εγγραφή &amp; Καθημερινό Εργαλείο Ήχου</h2>
@@ -146,7 +143,7 @@
         <section class="category-section">
             <h2 class="category-title">🛒 Επίσημο Κατάστημα Gumroad &amp; Πακέτα WAV (Άμεση Λήψη)</h2>
             <div class="cards-grid">
-                <a class="link-card featured" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=store_el" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🛍️</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -156,64 +153,84 @@
                         <p class="card-desc">Δείτε όλα τα ασυμπίεστα πακέτα WAV και τις επιλογές αδειοδότησης στο επίσημο κατάστημά μας.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=free-sampler_el" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound Free Acoustic Notch &amp; Color Noise Starter Pack (3 Extended WAVs)</span>
+                            <span class="card-tag">Δωρεάν</span>
+                        </div>
+                        <p class="card-desc">Δωρεάν πακέτο εκκίνησης με 3 εκτεταμένα κομμάτια WAV ακουστικού notch και έγχρωμου θορύβου για να δοκιμάσετε τον ήχο πριν επιλέξετε πακέτο.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/all-access?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=all-access_el" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound All-Access Bundle: Complete Acoustic Notch &amp; Ambient WAV Library (6 Packs • 68 Tracks)</span>
+                            <span class="card-tag">$19.99 USD</span>
+                        </div>
+                        <p class="card-desc">Και τα 6 πακέτα σε ένα bundle: 68 κομμάτια WAV με ακουστικό notch, ambient, βροχή και έγχρωμους θορύβους σε τιμή bundle.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=oxpgry_el" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎚️</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">Extended 3.30-Min Tinnitus Notch Collection (4.0 kHz – 12.0 kHz)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)</span>
+                            <span class="card-tag">$10 USD</span>
                         </div>
-                        <p class="card-desc">Εκτεταμένα κομμάτια 3:30 με φίλτρο εγκοπής 4.0 kHz – 12.0 kHz για στοχευμένη ανακούφιση εμβοών.</p>
+                        <p class="card-desc">17 κομμάτια WAV διάρκειας 3:30 με φίλτρο notch από 4,0 έως 12,0 kHz για κάλυψη του εμβοού και ακρόαση ηχοθεραπείας.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=flkeeh_el" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🔔</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">High-Frequency Tinnitus Notch Pack (11.5 kHz &amp; 12.0 kHz)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 11.5 &amp; 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green &amp; Blue Noise)</span>
+                            <span class="card-tag">$4 USD</span>
                         </div>
-                        <p class="card-desc">Πακέτο υψηλών συχνοτήτων εστιασμένο σε εμβοές 11.5 kHz και 12.0 kHz.</p>
+                        <p class="card-desc">6 WAV loops με εγκοπές στα 11,5 και 12,0 kHz σε λευκό, πράσινο και μπλε θόρυβο για εμβοές υψηλής συχνότητας.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/qvncnp" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🧸</div>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=bdhtq_el" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🔁</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Baby Sleep &amp; Soothing Ambience Pack (WAV)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)</span>
+                            <span class="card-tag">$7 USD</span>
                         </div>
-                        <p class="card-desc">Απαλά και χαλαρωτικά ηχοτοπία WAV σχεδιασμένα για ήρεμο ύπνο.</p>
+                        <p class="card-desc">19 αδιάκοπα WAV loops των 60 δευτερολέπτων με φίλτρο notch από 4 έως 11 kHz για κάλυψη και ηχοθεραπεία.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=uoymaj_el" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🌧️</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound 1h &amp; 3h Ambient, Rain &amp; Color Noise WAV Pack (5 Long-Form Tracks)</span>
+                            <span class="card-tag">$9 USD</span>
+                        </div>
+                        <p class="card-desc">5 μεγάλης διάρκειας κομμάτια WAV (1 και 3 ώρες) με ambient, βροχή και έγχρωμους θορύβους για ύπνο, μελέτη και ακρόαση στο παρασκήνιο.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=mlkgtv_el" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎬</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Extended Ambient &amp; Sleep Soundscapes (3.5 Min Loops)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 3.5-Min Seamless Ambient, Fan, Rain &amp; Color Noise WAV Pack (9 Loops)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">Συνεχή κομμάτια 3,5 λεπτών, ιδανικά για επεξεργασία βίντεο, podcast και χαλάρωση.</p>
+                        <p class="card-desc">9 αδιάκοπα WAV loops των 3,5 λεπτών με ambient, ανεμιστήρα, βροχή και έγχρωμους θορύβους για ύπνο, συγκέντρωση, βίντεο και podcast.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🩺</div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <span class="card-title">Clinical Notched Sound Therapy Bundle for Tinnitus Relief</span>
-                            <span class="card-tag">$19 USD</span>
-                        </div>
-                        <p class="card-desc">Ολοκληρωμένο κλινικό πακέτο ηχοθεραπείας με φιλτραρισμένο θόρυβο για εμβοές.</p>
-                    </div>
-                </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=wnuwyt_el" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🌙</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Ultimate Ambient, Sleep &amp; Color Noise Pack</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound Color Noise &amp; Everyday Ambient 60s Loop Pack (12 Seamless WAVs)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">Πλήρης συλλογή ηχοτοπίων, ύπνου και έγχρωμων θορύβων σε ασυμπίεστο WAV.</p>
+                        <p class="card-desc">12 αδιάκοπα WAV loops των 60 δευτερολέπτων με έγχρωμους θορύβους και καθημερινό ambient για συγκέντρωση, χαλάρωση και ύπνο.</p>
                     </div>
                 </a>
             </div>
@@ -253,14 +270,79 @@
                 </a>
             </div>
         </section>
+        <section class="category-section">
+            <h2 class="category-title">📚 Οδηγοί ήχου για τις εμβοές</h2>
+            <div class="cards-grid">
+                <a class="link-card" href="guides/pink-vs-brown-noise-tinnitus/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Ροζ θόρυβος ή καφέ θόρυβος για εμβοές υψηλής συχνότητας</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Πώς διαφέρουν ο ροζ και ο καφέ θόρυβος, ποιος ταιριάζει συνήθως σε οξείς ήχους και ένας απλός τρόπος να τους δοκιμάσετε με ασφάλεια στο σπίτι.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-pitch-frequency-at-home/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Πώς να βρείτε στο σπίτι το ύψος (τη συχνότητα) των εμβοών σας</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Μια προσεκτική μέθοδος βήμα προς βήμα για να εκτιμήσετε στο σπίτι το κατά προσέγγιση ύψος των εμβοών σας, καθώς και τα όρια όταν δεν υπάρχει ακοολόγος.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/notched-noise-tinnitus-relief/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Notched noise για τις εμβοές: πώς λειτουργεί το φιλτράρισμα υψηλών συχνοτήτων</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Τι είναι ο notched ήχος, πώς προορίζεται να λειτουργεί ένα φίλτρο στα 11,5 kHz ή 12,0 kHz, τι λέει η έρευνα και πώς να τον ακούτε υπεύθυνα.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-sleep-sound-therapy/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Ύπνος με εμβοές: πώς ο ήχος μπορεί να κάνει τη νύχτα πιο εύκολη</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Γιατί οι εμβοές ακούγονται πιο δυνατές πριν τον ύπνο, πώς να χρησιμοποιήσετε έναν απαλό ήχο υποβάθρου για πιο άνετο ύπνο και ποια λάθη στη ρύθμιση να αποφύγετε.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-masking-volume-guide/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Πόσο δυνατός πρέπει να είναι ο ήχος συγκάλυψης των εμβοών;</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Μάθετε τι είναι το σημείο ανάμειξης, γιατί η συγκάλυψη δεν πρέπει ποτέ να είναι πιο δυνατή από τις εμβοές σας και ποιοι απλοί έλεγχοι κρατούν την ηχοθεραπεία άνετη και ασφαλή.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/wav-vs-streaming-tinnitus-sound/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">WAV ή streaming για ηχοθεραπεία εμβοών</span>
+                            <span class="card-tag">Διαβάστε τον οδηγό</span>
+                        </div>
+                        <p class="card-desc">Ασυμπίεστο WAV, Apple Music, YouTube και Bluetooth σε σύγκριση για ηχοθεραπεία εμβοών, με πρακτικές συμβουλές για καθαρή αναπαραγωγή υψηλών συχνοτήτων.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
         </div>
 
-        <!-- Redes Sociales y Enlaces de Idioma rastreables -->
         <footer class="social-footer">
             <p class="social-title" id="ui-social-title">Άμεση πρόσβαση &amp; επίσημα κανάλια</p>
             <div id="social-container" class="social-links">
                 <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=store_el" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/volpsound-hub/el/gumroad/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=hub_el" target="_blank" rel="noopener noreferrer">VolpSound Hub</a>
                 <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener noreferrer">App Android</a>
                 <a class="social-btn" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A" target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -269,6 +351,7 @@
             <nav class="lang-footer-nav" aria-label="Languages">
                 <a href="../" hreflang="en" class="lang-pill">🇺🇸 English</a> <a href="../es/" hreflang="es" class="lang-pill">🇪🇸 Español</a> <a href="../de/" hreflang="de" class="lang-pill">🇩🇪 Deutsch</a> <a href="../fr/" hreflang="fr" class="lang-pill">🇫🇷 Français</a> <a href="../it/" hreflang="it" class="lang-pill">🇮🇹 Italiano</a> <a href="../pt/" hreflang="pt" class="lang-pill">🇧🇷 Português</a> <a href="../ja/" hreflang="ja" class="lang-pill">🇯🇵 日本語</a> <a href="../ko/" hreflang="ko" class="lang-pill">🇰🇷 한국어</a> <a href="../ar/" hreflang="ar" class="lang-pill">🇸🇦 العربية</a> <a href="../tr/" hreflang="tr" class="lang-pill">🇹🇷 Türkçe</a> <a href="../ru/" hreflang="ru" class="lang-pill">🇷🇺 Русский</a> <a href="../nl/" hreflang="nl" class="lang-pill">🇳🇱 Nederlands</a> <a href="../el/" hreflang="el" class="lang-pill active">🇬🇷 Ελληνικά</a> <a href="../hi/" hreflang="hi" class="lang-pill">🇮🇳 हिन्दी</a> <a href="../zh/" hreflang="zh" class="lang-pill">🇨🇳 简体中文</a> <a href="../sv/" hreflang="sv" class="lang-pill">🇸🇪 Svenska</a>
             </nav>
+            <p class="home-disclaimer">Λειτουργικός ήχος για χαλάρωση, συγκέντρωση και συγκάλυψη ήχων. Δεν είναι ιατρική συσκευή και δεν αντικαθιστά την επαγγελματική φροντίδα. Κρατήστε χαμηλή την ένταση.</p>
             <p class="copyright" id="ui-copyright">© 2026 VolpSound Audio. Με επιφύλαξη παντός δικαιώματος.</p>
         </footer>
     </main>

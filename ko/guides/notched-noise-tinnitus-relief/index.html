@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이명을 위한 노치 노이즈: 고주파 필터링의 원리 | VolpSound</title>
+    <meta name="description" content="노치 사운드란 무엇인지, 11.5kHz나 12.0kHz 필터가 어떤 원리로 작동하도록 설계되었는지, 연구에서 알려진 내용과 책임 있게 듣는 방법을 설명합니다.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://volpcsinfo.github.io/VolpSoundM/ko/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="en" href="https://volpcsinfo.github.io/VolpSoundM/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="es" href="https://volpcsinfo.github.io/VolpSoundM/es/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="de" href="https://volpcsinfo.github.io/VolpSoundM/de/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="ja" href="https://volpcsinfo.github.io/VolpSoundM/ja/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="fr" href="https://volpcsinfo.github.io/VolpSoundM/fr/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="it" href="https://volpcsinfo.github.io/VolpSoundM/it/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="pt" href="https://volpcsinfo.github.io/VolpSoundM/pt/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="ko" href="https://volpcsinfo.github.io/VolpSoundM/ko/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="ar" href="https://volpcsinfo.github.io/VolpSoundM/ar/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="tr" href="https://volpcsinfo.github.io/VolpSoundM/tr/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="ru" href="https://volpcsinfo.github.io/VolpSoundM/ru/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="nl" href="https://volpcsinfo.github.io/VolpSoundM/nl/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="el" href="https://volpcsinfo.github.io/VolpSoundM/el/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="hi" href="https://volpcsinfo.github.io/VolpSoundM/hi/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="zh" href="https://volpcsinfo.github.io/VolpSoundM/zh/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="sv" href="https://volpcsinfo.github.io/VolpSoundM/sv/guides/notched-noise-tinnitus-relief/">
+    <link rel="alternate" hreflang="x-default" href="https://volpcsinfo.github.io/VolpSoundM/guides/notched-noise-tinnitus-relief/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="VolpSound">
+    <meta property="og:title" content="이명을 위한 노치 노이즈: 고주파 필터링의 원리 | VolpSound">
+    <meta property="og:description" content="노치 사운드란 무엇인지, 11.5kHz나 12.0kHz 필터가 어떤 원리로 작동하도록 설계되었는지, 연구에서 알려진 내용과 책임 있게 듣는 방법을 설명합니다.">
+    <meta property="og:url" content="https://volpcsinfo.github.io/VolpSoundM/ko/guides/notched-noise-tinnitus-relief/">
+    <meta property="og:image" content="https://volpcsinfo.github.io/VolpSoundM/IMG-20260215-WA0001(1).jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="이명을 위한 노치 노이즈: 고주파 필터링의 원리 | VolpSound">
+    <meta name="twitter:description" content="노치 사운드란 무엇인지, 11.5kHz나 12.0kHz 필터가 어떤 원리로 작동하도록 설계되었는지, 연구에서 알려진 내용과 책임 있게 듣는 방법을 설명합니다.">
+    <meta name="twitter:image" content="https://volpcsinfo.github.io/VolpSoundM/IMG-20260215-WA0001(1).jpg">
+    <link rel="icon" type="image/jpeg" href="../../../IMG-20260215-WA0001(1).jpg">
+    <link rel="apple-touch-icon" href="../../../IMG-20260215-WA0001(1).jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "이명 완화를 위한 노치 노이즈: 고주파 필터링의 원리",
+      "description": "노치 사운드란 무엇인지, 11.5kHz나 12.0kHz 필터가 어떤 원리로 작동하도록 설계되었는지, 연구에서 알려진 내용과 책임 있게 듣는 방법을 설명합니다.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "mainEntityOfPage": "https://volpcsinfo.github.io/VolpSoundM/ko/guides/notched-noise-tinnitus-relief/",
+      "image": "https://volpcsinfo.github.io/VolpSoundM/IMG-20260215-WA0001(1).jpg",
+      "author": {
+        "@type": "Organization",
+        "name": "VolpSound",
+        "url": "https://volpcsinfo.github.io/VolpSoundM/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "VolpSound",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://volpcsinfo.github.io/VolpSoundM/IMG-20260215-WA0001(1).jpg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "VolpSound",
+          "item": "https://volpcsinfo.github.io/VolpSoundM/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "이명 완화를 위한 노치 노이즈: 고주파 필터링의 원리",
+          "item": "https://volpcsinfo.github.io/VolpSoundM/ko/guides/notched-noise-tinnitus-relief/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <div class="background-glow"></div>
+    <main class="container">
+        <article class="guide">
+            <a class="guide-back" href="../../../ko/">← VolpSound 홈</a>
+            <h1 class="guide-title">이명 완화를 위한 노치 노이즈: 고주파 필터링의 원리</h1>
+            <p class="guide-meta">VolpSound · <time datetime="2026-12-16">2026년 12월 16일 게시</time></p>
+            <p class="lead">노치 오디오는 목표 주파수 주변의 좁은 대역에서 에너지를 없애거나 크게 줄이고, 그 주변의 소리는 그대로 둡니다. 11.5kHz~12.0kHz 부근처럼 매우 높은 음이 들리는 분에게는, 바로 그 영역을 자극하지 않으면서도 귀에는 풍성하고 듣기 좋은 소리를 들려주는 것이 목표입니다.</p>
+            <h2>노치 필터의 원리</h2>
+            <p>노치 필터는 주파수 스펙트럼에 만든 아주 좁은 홈입니다. 그 아래와 위의 소리는 그대로 들리지만, 이명의 음높이를 중심으로 한 대역만 약해집니다. 노치 사운드 치료에서는 보통 이명의 음높이 또는 그 근처에 노치를 두며, 노이즈, 음악, 앰비언트 루프 등에 적용할 수 있습니다.</p>
+            <h2>연구에서 알려진 내용</h2>
+            <p>이명 주파수에 맞춰진 신경세포에 대한 자극을 줄이면 시간이 지나면서 뇌가 그 주파수에 반응하는 방식이 바뀔 수 있다는 생각에 바탕을 둡니다. 맞춤 제작한 노치 음악을 사용한 초기 연구에서는 일부 청취자에서 체감 크기가 줄었다고 보고했습니다. 이후의 더 큰 규모의 시험에서는 결과가 엇갈렸으며, 노치 사운드는 입증된 치료법이 아닙니다. 뚜렷한 음높이를 확인할 수 있는 음조성 이명에서 주로 논의되는 방법입니다.</p>
+            <h2>주파수를 맞추는 것이 중요한 이유</h2>
+            <p>노치가 내 음높이를 벗어나면 효과가 거의 없습니다. 그래서 많은 분이 먼저 자신의 음높이를 가늠한 다음 가까운 대역을 고릅니다. 고주파 팩은 매우 높은 휘파람 소리가 들리는 분을 위해 11.5kHz와 12.0kHz에 초점을 맞추고 있습니다. 이명이 그보다 낮다면 4.0kHz~12.0kHz를 다루는 컬렉션이 더 많은 선택지를 줍니다.</p>
+            <h2>책임 있게 듣는 방법</h2>
+            <ul><li>볼륨은 편안한 수준으로, 이명 소리보다 작게 유지하세요.</li><li>고주파를 깨끗하게 재생하는 헤드폰이나 스피커를 사용하세요.</li><li>하룻저녁으로 판단하지 말고 몇 주에 걸쳐 정기적으로 들으며 느낌을 기록하세요.</li><li>비압축 WAV 파일은 필터링된 대역을 깨끗하게 유지하고 끊김 없이 반복 재생되므로 오프라인 감상에 유용합니다. 일상적인 스트리밍에는 Apple Music이 편리합니다.</li></ul>
+
+            <aside class="guide-cta">
+                <h2>듣기 및 다운로드</h2>
+                <p>이 가이드에서 소개한 사운드를 들어 보세요:</p>
+                <p class="guide-product"><strong>VolpSound 11.5 &amp; 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green &amp; Blue Noise)</strong><br>11.5kHz와 12.0kHz에 노치를 적용한 WAV 루프 6개(화이트·그린·블루 노이즈). 높은 음의 이명용.</p>
+                <div class="guide-buttons">
+                    <a class="guide-btn primary" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&amp;utm_medium=guide_free&amp;utm_campaign=notched_noise_ko" target="_blank" rel="noopener noreferrer">🎁 무료 WAV 샘플 팩 (Gumroad)</a>
+                    <a class="guide-btn" href="https://volpsound.gumroad.com/l/flkeeh?utm_source=volpsoundm&amp;utm_medium=guide&amp;utm_campaign=notched_noise_ko" target="_blank" rel="noopener noreferrer">🛒 Gumroad에서 WAV 팩 받기</a>
+                    <a class="guide-btn" href="https://music.apple.com/es/artist/volpsound/1885946987?utm_source=volpsoundm&amp;utm_medium=guide&amp;utm_campaign=notched_noise_ko" target="_blank" rel="noopener noreferrer">🍎 Apple Music에서 듣기</a>
+                    <a class="guide-btn" href="https://youtube.com/@volpsound?sub_confirmation=1&amp;utm_source=volpsoundm&amp;utm_medium=guide&amp;utm_campaign=notched_noise_ko" target="_blank" rel="noopener noreferrer">📺 YouTube에서 보기</a>
+                    <a class="guide-btn" href="https://volpcsinfo.github.io/VolpSoundM/ko/?utm_source=volpsoundm&amp;utm_medium=guide&amp;utm_campaign=notched_noise_ko">🎧 VolpSound 둘러보기</a>
+                </div>
+            </aside>
+
+            <aside class="guide-disclaimer">
+                <strong>중요 안내.</strong> VolpSound 오디오는 감상, 휴식, 소리 마스킹을 위한 것입니다. 의료기기가 아니며 의사나 청각 전문가의 진료를 대신하지 않습니다. 이명이 갑자기 시작되었거나, 한쪽 귀에만 들리거나, 심장 박동에 맞춰 울리거나, 청력 저하나 어지럼증이 함께 나타난다면 가능한 한 빨리 진료를 받으시기 바랍니다.
+            </aside>
+
+            <nav class="guide-more" aria-label="더 많은 가이드">
+                <h2>더 많은 가이드</h2>
+                <ul><li><a href="../../../ko/guides/pink-vs-brown-noise-tinnitus/">고음역 이명에 맞는 핑크 노이즈 vs 브라운 노이즈</a></li><li><a href="../../../ko/guides/tinnitus-pitch-frequency-at-home/">집에서 내 이명의 주파수(음높이) 알아보는 방법</a></li><li><a href="../../../ko/guides/tinnitus-sleep-sound-therapy/">이명이 있을 때 잠들기: 소리로 밤을 편안하게 만드는 방법</a></li><li><a href="../../../ko/guides/tinnitus-masking-volume-guide/">이명 마스킹 소리, 어느 정도 크기가 적당할까?</a></li><li><a href="../../../ko/guides/wav-vs-streaming-tinnitus-sound/">이명 사운드 치료, WAV와 스트리밍 중 무엇을 쓸까?</a></li></ul>
+                <p class="guide-langs">다른 언어로 읽기:</p>
+                <div class="lang-footer-nav"><a class="lang-pill" hreflang="en" href="../../../guides/notched-noise-tinnitus-relief/">🇺🇸 English</a> <a class="lang-pill" hreflang="es" href="../../../es/guides/notched-noise-tinnitus-relief/">🇪🇸 Español</a> <a class="lang-pill" hreflang="de" href="../../../de/guides/notched-noise-tinnitus-relief/">🇩🇪 Deutsch</a> <a class="lang-pill" hreflang="fr" href="../../../fr/guides/notched-noise-tinnitus-relief/">🇫🇷 Français</a> <a class="lang-pill" hreflang="it" href="../../../it/guides/notched-noise-tinnitus-relief/">🇮🇹 Italiano</a> <a class="lang-pill" hreflang="pt" href="../../../pt/guides/notched-noise-tinnitus-relief/">🇧🇷 Português</a> <a class="lang-pill" hreflang="ja" href="../../../ja/guides/notched-noise-tinnitus-relief/">🇯🇵 日本語</a> <a class="lang-pill active" hreflang="ko" href="../../../ko/guides/notched-noise-tinnitus-relief/">🇰🇷 한국어</a> <a class="lang-pill" hreflang="ar" href="../../../ar/guides/notched-noise-tinnitus-relief/">🇸🇦 العربية</a> <a class="lang-pill" hreflang="tr" href="../../../tr/guides/notched-noise-tinnitus-relief/">🇹🇷 Türkçe</a> <a class="lang-pill" hreflang="ru" href="../../../ru/guides/notched-noise-tinnitus-relief/">🇷🇺 Русский</a> <a class="lang-pill" hreflang="nl" href="../../../nl/guides/notched-noise-tinnitus-relief/">🇳🇱 Nederlands</a> <a class="lang-pill" hreflang="el" href="../../../el/guides/notched-noise-tinnitus-relief/">🇬🇷 Ελληνικά</a> <a class="lang-pill" hreflang="hi" href="../../../hi/guides/notched-noise-tinnitus-relief/">🇮🇳 हिन्दी</a> <a class="lang-pill" hreflang="zh" href="../../../zh/guides/notched-noise-tinnitus-relief/">🇨🇳 简体中文</a> <a class="lang-pill" hreflang="sv" href="../../../sv/guides/notched-noise-tinnitus-relief/">🇸🇪 Svenska</a></div>
+            </nav>
+        </article>
+        <footer class="social-footer"><p class="copyright">© 2026 VolpSound Audio. All rights reserved.</p></footer>
+    </main>
+</body>
+</html>

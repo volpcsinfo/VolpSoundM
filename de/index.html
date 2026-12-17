@@ -56,7 +56,8 @@
         "https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A",
         "https://music.apple.com/es/artist/volpsound/1885946987",
         "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
-        "https://volpcsinfo.github.io/utilsvolpsound/"
+        "https://volpcsinfo.github.io/utilsvolpsound/",
+        "https://volpcsinfo.github.io/volpsound-hub/"
       ]
     },
     {
@@ -74,7 +75,6 @@
     <div class="background-glow"></div>
 
     <main class="container">
-        <!-- Selector de Idioma con URLs estáticas indexables -->
         <div class="lang-bar">
             <select id="language-selector" aria-label="Select Language">
                 <option value="../" data-lang="en">🇺🇸 English</option>
@@ -96,7 +96,6 @@
             </select>
         </div>
 
-        <!-- Cabecera de Marca -->
         <header class="profile-header">
             <div class="avatar-ring">
                 <img src="../IMG-20260215-WA0001(1).jpg" alt="VolpSound" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
@@ -108,7 +107,6 @@
             <p class="tagline" id="ui-tagline">Klinische Klangtherapie, Klanglandschaften &amp; Unkomprimiertes WAV-Audio</p>
             <p class="bio" id="ui-bio">Präzisionsfrequenzen und nahtlose unkomprimierte Loops zur Tinnitus-Linderung, für tiefen Schlaf, Fokus und Medienproduktion.</p>
 
-            <!-- Insignias de Confianza -->
             <div class="trust-badges" id="trust-badges-container">
                 <span class="badge">🎧 Unkomprimiertes WAV-Audio</span>
                 <span class="badge">🛡️ Sicherer Kauf (Gumroad / Google)</span>
@@ -116,7 +114,6 @@
             </div>
         </header>
 
-        <!-- Contenido pre-renderizado para SEO en DE -->
         <div id="links-container">
         <section class="category-section">
             <h2 class="category-title">🚀 Kanal abonnieren &amp; tägliches Audio-Tool</h2>
@@ -146,7 +143,7 @@
         <section class="category-section">
             <h2 class="category-title">🛒 Offizieller Gumroad-Shop &amp; WAV-Pakete (Direktdownload)</h2>
             <div class="cards-grid">
-                <a class="link-card featured" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=store_de" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🛍️</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -156,64 +153,84 @@
                         <p class="card-desc">Entdecken Sie alle unkomprimierten WAV-Pakete und Lizenzen in unserem offiziellen Gumroad-Shop.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=free-sampler_de" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound Free Acoustic Notch &amp; Color Noise Starter Pack (3 Extended WAVs)</span>
+                            <span class="card-tag">Gratis</span>
+                        </div>
+                        <p class="card-desc">Kostenloses Starterpaket mit 3 langen WAV-Tracks aus akustischem Notch und Farbrauschen, um den Klang vor der Paketwahl zu testen.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/all-access?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=all-access_de" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound All-Access Bundle: Complete Acoustic Notch &amp; Ambient WAV Library (6 Packs • 68 Tracks)</span>
+                            <span class="card-tag">$19.99 USD</span>
+                        </div>
+                        <p class="card-desc">Alle 6 Pakete in einem Bundle: 68 WAV-Tracks mit akustischem Notch, Ambient, Regen und Farbrauschen zum Bundle-Preis.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=oxpgry_de" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎚️</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">Extended 3.30-Min Tinnitus Notch Collection (4.0 kHz – 12.0 kHz)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)</span>
+                            <span class="card-tag">$10 USD</span>
                         </div>
-                        <p class="card-desc">Erweiterte 3:30-Notch-Tracks von 4,0 kHz bis 12,0 kHz zur gezielten Tinnitus-Maskierung.</p>
+                        <p class="card-desc">17 Notch-gefilterte WAV-Tracks à 3:30 von 4,0 bis 12,0 kHz zur Tinnitus-Maskierung und für die Klangtherapie.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=flkeeh_de" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🔔</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">High-Frequency Tinnitus Notch Pack (11.5 kHz &amp; 12.0 kHz)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 11.5 &amp; 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green &amp; Blue Noise)</span>
+                            <span class="card-tag">$4 USD</span>
                         </div>
-                        <p class="card-desc">Hochfrequenz-Notch-Paket speziell für 11,5 kHz und 12,0 kHz.</p>
+                        <p class="card-desc">6 WAV-Loops mit Kerben bei 11,5 und 12,0 kHz in weißem, grünem und blauem Rauschen für hohen Tinnitus.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/qvncnp" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🧸</div>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=bdhtq_de" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🔁</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Baby Sleep &amp; Soothing Ambience Pack (WAV)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)</span>
+                            <span class="card-tag">$7 USD</span>
                         </div>
-                        <p class="card-desc">Sanfte WAV-Klangwelten und beruhigende Umgebungen für erholsamen Schlaf.</p>
+                        <p class="card-desc">19 nahtlose 60-Sekunden-WAV-Loops mit Notch-Filter von 4 bis 11 kHz zur Maskierung und für die Klangtherapie.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=uoymaj_de" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🌧️</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound 1h &amp; 3h Ambient, Rain &amp; Color Noise WAV Pack (5 Long-Form Tracks)</span>
+                            <span class="card-tag">$9 USD</span>
+                        </div>
+                        <p class="card-desc">5 lange WAV-Tracks (1 und 3 Stunden) mit Ambient, Regen und Farbrauschen zum Schlafen, Lernen und Hintergrundhören.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=mlkgtv_de" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎬</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Extended Ambient &amp; Sleep Soundscapes (3.5 Min Loops)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 3.5-Min Seamless Ambient, Fan, Rain &amp; Color Noise WAV Pack (9 Loops)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">Erweiterte 3,5-Minuten-Tracks ohne harte Schnitte, ideal für Videos, Podcasts und Entspannung.</p>
+                        <p class="card-desc">9 nahtlose 3,5-Minuten-WAV-Loops mit Ambient, Ventilator, Regen und Farbrauschen für Schlaf, Fokus, Video und Podcasts.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🩺</div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <span class="card-title">Clinical Notched Sound Therapy Bundle for Tinnitus Relief</span>
-                            <span class="card-tag">$19 USD</span>
-                        </div>
-                        <p class="card-desc">Umfassendes Notch-Klangtherapie-Bundle für gezielte Tinnitus-Unterstützung.</p>
-                    </div>
-                </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=wnuwyt_de" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🌙</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Ultimate Ambient, Sleep &amp; Color Noise Pack</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound Color Noise &amp; Everyday Ambient 60s Loop Pack (12 Seamless WAVs)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">Komplettpaket mit Ambient-, Schlaf- und Farbrausch-Loops in unkomprimierter WAV-Qualität.</p>
+                        <p class="card-desc">12 nahtlose 60-Sekunden-WAV-Loops mit Farbrauschen und Alltags-Ambience für Fokus, Entspannung und Schlaf.</p>
                     </div>
                 </a>
             </div>
@@ -253,14 +270,79 @@
                 </a>
             </div>
         </section>
+        <section class="category-section">
+            <h2 class="category-title">📚 Klang-Ratgeber bei Tinnitus</h2>
+            <div class="cards-grid">
+                <a class="link-card" href="guides/pink-vs-brown-noise-tinnitus/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Rosa Rauschen vs. Braunes Rauschen bei hochfrequentem Tinnitus</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Wie sich rosa und braunes Rauschen unterscheiden, was bei hohen Tönen oft besser passt und wie du beides zu Hause sicher testest.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-pitch-frequency-at-home/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Tinnitus-Frequenz zu Hause grob bestimmen: Schritt für Schritt</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Eine vorsichtige Schritt-für-Schritt-Methode, um die ungefähre Tonhöhe deines Tinnitus zu Hause zu schätzen, samt Grenzen ohne Audiologen.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/notched-noise-tinnitus-relief/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Notched Noise bei Tinnitus: Was Kerbfilter im Hochtonbereich bewirken</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Was Notched-Audio ist, wie ein Kerbfilter bei 11,5 kHz oder 12,0 kHz gedacht ist, was die Forschung sagt und wie du verantwortungsvoll hörst.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-sleep-sound-therapy/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Schlafen mit Tinnitus: Wie Klang die Nacht erleichtern kann</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Warum Tinnitus abends lauter wirkt, wie leiser Hintergrundklang das Einschlafen erleichtert und welche Fehler du vermeiden solltest.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-masking-volume-guide/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">Wie laut darf Tinnitus-Maskierung sein?</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Was der Mischpunkt ist, warum Maskierung nie lauter als dein Tinnitus sein sollte und wie du Klangtherapie angenehm und sicher hältst.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/wav-vs-streaming-tinnitus-sound/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">WAV oder Streaming für Tinnitus-Klangtherapie</span>
+                            <span class="card-tag">Ratgeber lesen</span>
+                        </div>
+                        <p class="card-desc">Unkomprimiertes WAV, Apple Music, YouTube und Bluetooth im Vergleich für Klangtherapie, mit Tipps für saubere Hochton-Wiedergabe.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
         </div>
 
-        <!-- Redes Sociales y Enlaces de Idioma rastreables -->
         <footer class="social-footer">
             <p class="social-title" id="ui-social-title">Direktzugriff &amp; offizielle Kanäle</p>
             <div id="social-container" class="social-links">
                 <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=store_de" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/volpsound-hub/de/gumroad/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=hub_de" target="_blank" rel="noopener noreferrer">VolpSound Hub</a>
                 <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener noreferrer">App Android</a>
                 <a class="social-btn" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A" target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -269,6 +351,7 @@
             <nav class="lang-footer-nav" aria-label="Languages">
                 <a href="../" hreflang="en" class="lang-pill">🇺🇸 English</a> <a href="../es/" hreflang="es" class="lang-pill">🇪🇸 Español</a> <a href="../de/" hreflang="de" class="lang-pill active">🇩🇪 Deutsch</a> <a href="../fr/" hreflang="fr" class="lang-pill">🇫🇷 Français</a> <a href="../it/" hreflang="it" class="lang-pill">🇮🇹 Italiano</a> <a href="../pt/" hreflang="pt" class="lang-pill">🇧🇷 Português</a> <a href="../ja/" hreflang="ja" class="lang-pill">🇯🇵 日本語</a> <a href="../ko/" hreflang="ko" class="lang-pill">🇰🇷 한국어</a> <a href="../ar/" hreflang="ar" class="lang-pill">🇸🇦 العربية</a> <a href="../tr/" hreflang="tr" class="lang-pill">🇹🇷 Türkçe</a> <a href="../ru/" hreflang="ru" class="lang-pill">🇷🇺 Русский</a> <a href="../nl/" hreflang="nl" class="lang-pill">🇳🇱 Nederlands</a> <a href="../el/" hreflang="el" class="lang-pill">🇬🇷 Ελληνικά</a> <a href="../hi/" hreflang="hi" class="lang-pill">🇮🇳 हिन्दी</a> <a href="../zh/" hreflang="zh" class="lang-pill">🇨🇳 简体中文</a> <a href="../sv/" hreflang="sv" class="lang-pill">🇸🇪 Svenska</a>
             </nav>
+            <p class="home-disclaimer">Funktionales Audio für Entspannung, Fokus und Klangmaskierung. Kein Medizinprodukt und kein Ersatz für professionelle Betreuung. Lautstärke niedrig halten.</p>
             <p class="copyright" id="ui-copyright">© 2026 VolpSound Audio. Alle Rechte vorbehalten.</p>
         </footer>
     </main>

@@ -56,7 +56,8 @@
         "https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A",
         "https://music.apple.com/es/artist/volpsound/1885946987",
         "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
-        "https://volpcsinfo.github.io/utilsvolpsound/"
+        "https://volpcsinfo.github.io/utilsvolpsound/",
+        "https://volpcsinfo.github.io/volpsound-hub/"
       ]
     },
     {
@@ -74,7 +75,6 @@
     <div class="background-glow"></div>
 
     <main class="container">
-        <!-- Selector de Idioma con URLs estáticas indexables -->
         <div class="lang-bar">
             <select id="language-selector" aria-label="Select Language">
                 <option value="../" data-lang="en">🇺🇸 English</option>
@@ -96,7 +96,6 @@
             </select>
         </div>
 
-        <!-- Cabecera de Marca -->
         <header class="profile-header">
             <div class="avatar-ring">
                 <img src="../IMG-20260215-WA0001(1).jpg" alt="VolpSound" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
@@ -108,7 +107,6 @@
             <p class="tagline" id="ui-tagline">임상 사운드 테라피, 사운드스케이프 &amp; 무손실 WAV 오디오</p>
             <p class="bio" id="ui-bio">이명 완화, 깊은 수면, 집중, 미디어 제작을 위해 설계된 정밀 주파수와 끊김 없는 무압축 루프.</p>
 
-            <!-- Insignias de Confianza -->
             <div class="trust-badges" id="trust-badges-container">
                 <span class="badge">🎧 무압축 WAV 오디오</span>
                 <span class="badge">🛡️ 안전 결제 (Gumroad / Google)</span>
@@ -116,7 +114,6 @@
             </div>
         </header>
 
-        <!-- Contenido pre-renderizado para SEO en KO -->
         <div id="links-container">
         <section class="category-section">
             <h2 class="category-title">🚀 구독하기 및 매일 쓰는 오디오 앱</h2>
@@ -146,7 +143,7 @@
         <section class="category-section">
             <h2 class="category-title">🛒 Gumroad 공식 스토어 및 WAV 번들 (직접 다운로드)</h2>
             <div class="cards-grid">
-                <a class="link-card featured" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=store_ko" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🛍️</div>
                     <div class="card-content">
                         <div class="card-header">
@@ -156,64 +153,84 @@
                         <p class="card-desc">공식 Gumroad 스토어에서 무압축 WAV 팩과 라이선스 옵션을 확인하세요.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry" target="_blank" rel="noopener noreferrer">
+                <a class="link-card featured" href="https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=free-sampler_ko" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound Free Acoustic Notch &amp; Color Noise Starter Pack (3 Extended WAVs)</span>
+                            <span class="card-tag">무료</span>
+                        </div>
+                        <p class="card-desc">어쿠스틱 노치와 컬러 노이즈의 확장 WAV 트랙 3개가 담긴 무료 스타터 팩. 팩을 고르기 전에 소리를 먼저 들어보세요.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/all-access?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=all-access_ko" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🎁</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound All-Access Bundle: Complete Acoustic Notch &amp; Ambient WAV Library (6 Packs • 68 Tracks)</span>
+                            <span class="card-tag">$19.99 USD</span>
+                        </div>
+                        <p class="card-desc">6개 팩을 하나로 묶은 번들: 어쿠스틱 노치, 앰비언트, 빗소리, 컬러 노이즈 WAV 트랙 68개를 번들 가격으로.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/oxpgry?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=oxpgry_ko" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎚️</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">Extended 3.30-Min Tinnitus Notch Collection (4.0 kHz – 12.0 kHz)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)</span>
+                            <span class="card-tag">$10 USD</span>
                         </div>
-                        <p class="card-desc">이명 완화 및 마스킹을 위한 4.0kHz~12.0kHz 확장 3:30 노치 필터 트랙.</p>
+                        <p class="card-desc">4.0~12.0kHz를 아우르는 노치 필터 3분 30초 WAV 트랙 17개. 이명 마스킹과 사운드 테라피 청취용.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/flkeeh?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=flkeeh_ko" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🔔</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">High-Frequency Tinnitus Notch Pack (11.5 kHz &amp; 12.0 kHz)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 11.5 &amp; 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green &amp; Blue Noise)</span>
+                            <span class="card-tag">$4 USD</span>
                         </div>
-                        <p class="card-desc">11.5kHz 및 12.0kHz 고주파 이명을 겨냥한 노치 팩.</p>
+                        <p class="card-desc">11.5kHz와 12.0kHz에 노치를 적용한 WAV 루프 6개(화이트·그린·블루 노이즈). 높은 음의 이명용.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/qvncnp" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🧸</div>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=bdhtq_ko" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🔁</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Baby Sleep &amp; Soothing Ambience Pack (WAV)</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)</span>
+                            <span class="card-tag">$7 USD</span>
                         </div>
-                        <p class="card-desc">편안한 수면과 휴식을 위한 부드러운 WAV 앰비언스 팩.</p>
+                        <p class="card-desc">4~11kHz를 아우르는 끊김 없는 60초 노치 필터 WAV 루프 19개. 마스킹과 사운드 테라피 청취용.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/uoymaj?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=uoymaj_ko" target="_blank" rel="noopener noreferrer">
+                    <div class="card-icon">🌧️</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">VolpSound 1h &amp; 3h Ambient, Rain &amp; Color Noise WAV Pack (5 Long-Form Tracks)</span>
+                            <span class="card-tag">$9 USD</span>
+                        </div>
+                        <p class="card-desc">앰비언트, 빗소리, 컬러 노이즈의 1시간·3시간 장편 WAV 트랙 5개. 수면, 공부, 배경 청취용.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="https://volpsound.gumroad.com/l/mlkgtv?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=mlkgtv_ko" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🎬</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Extended Ambient &amp; Sleep Soundscapes (3.5 Min Loops)</span>
-                            <span class="card-tag">$16 USD</span>
+                            <span class="card-title">VolpSound 3.5-Min Seamless Ambient, Fan, Rain &amp; Color Noise WAV Pack (9 Loops)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">영상 편집, 팟캐스트 및 휴식에 이상적인 3.5분 확장 트랙.</p>
+                        <p class="card-desc">앰비언트, 선풍기, 빗소리, 컬러 노이즈의 3.5분 끊김 없는 WAV 루프 9개. 수면, 집중, 영상, 팟캐스트용.</p>
                     </div>
                 </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/bdhtq" target="_blank" rel="noopener noreferrer">
-                    <div class="card-icon">🩺</div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <span class="card-title">Clinical Notched Sound Therapy Bundle for Tinnitus Relief</span>
-                            <span class="card-tag">$19 USD</span>
-                        </div>
-                        <p class="card-desc">이명 사운드 테라피를 위해 설계된 노치 노이즈 번들.</p>
-                    </div>
-                </a>
-                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt" target="_blank" rel="noopener noreferrer">
+                <a class="link-card" href="https://volpsound.gumroad.com/l/wnuwyt?utm_source=volpsoundm&amp;utm_medium=home&amp;utm_campaign=wnuwyt_ko" target="_blank" rel="noopener noreferrer">
                     <div class="card-icon">🌙</div>
                     <div class="card-content">
                         <div class="card-header">
-                            <span class="card-title">VolpSound: Ultimate Ambient, Sleep &amp; Color Noise Pack</span>
-                            <span class="card-tag">$12 USD</span>
+                            <span class="card-title">VolpSound Color Noise &amp; Everyday Ambient 60s Loop Pack (12 Seamless WAVs)</span>
+                            <span class="card-tag">$5 USD</span>
                         </div>
-                        <p class="card-desc">앰비언트, 수면 및 컬러 노이즈 루프를 담은 무압축 WAV 패키지.</p>
+                        <p class="card-desc">컬러 노이즈와 일상 앰비언스의 끊김 없는 60초 WAV 루프 12개. 집중, 휴식, 수면용.</p>
                     </div>
                 </a>
             </div>
@@ -253,14 +270,79 @@
                 </a>
             </div>
         </section>
+        <section class="category-section">
+            <h2 class="category-title">📚 이명 사운드 가이드</h2>
+            <div class="cards-grid">
+                <a class="link-card" href="guides/pink-vs-brown-noise-tinnitus/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">고음역 이명에 맞는 핑크 노이즈 vs 브라운 노이즈</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">핑크 노이즈와 브라운 노이즈의 차이, 높은 음의 이명에 어느 쪽이 더 잘 맞는 편인지, 집에서 안전하게 시험해 보는 간단한 방법을 소개합니다.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-pitch-frequency-at-home/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">집에서 내 이명의 주파수(음높이) 알아보는 방법</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">집에서 이명의 대략적인 음높이를 가늠해 보는 신중한 단계별 방법과, 청각 전문가 없이 할 때의 한계를 설명합니다.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/notched-noise-tinnitus-relief/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">이명 완화를 위한 노치 노이즈: 고주파 필터링의 원리</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">노치 사운드란 무엇인지, 11.5kHz나 12.0kHz 필터가 어떤 원리로 작동하도록 설계되었는지, 연구에서 알려진 내용과 책임 있게 듣는 방법을 설명합니다.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-sleep-sound-therapy/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">이명이 있을 때 잠들기: 소리로 밤을 편안하게 만드는 방법</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">잠자리에서 이명이 더 크게 느껴지는 이유, 잔잔한 배경 소리로 편안하게 잠드는 방법, 피해야 할 설정 실수를 알아봅니다.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/tinnitus-masking-volume-guide/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">이명 마스킹 소리, 어느 정도 크기가 적당할까?</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">믹싱 포인트란 무엇인지, 마스킹 소리를 이명보다 크게 하면 안 되는 이유, 소리 치료를 편안하고 안전하게 이어 가는 간단한 확인법을 알아봅니다.</p>
+                    </div>
+                </a>
+                <a class="link-card" href="guides/wav-vs-streaming-tinnitus-sound/">
+                    <div class="card-icon">📖</div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-title">이명 사운드 치료, WAV와 스트리밍 중 무엇을 쓸까?</span>
+                            <span class="card-tag">가이드 읽기</span>
+                        </div>
+                        <p class="card-desc">비압축 WAV, Apple Music, YouTube, 블루투스를 이명 소리 치료 관점에서 비교하고, 고주파를 깨끗하게 재생하는 실용적인 요령을 알려 드립니다.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
         </div>
 
-        <!-- Redes Sociales y Enlaces de Idioma rastreables -->
         <footer class="social-footer">
             <p class="social-title" id="ui-social-title">바로가기 및 공식 채널</p>
             <div id="social-container" class="social-links">
                 <a class="social-btn" href="https://youtube.com/@volpsound?sub_confirmation=1" target="_blank" rel="noopener noreferrer">YouTube</a>
-                <a class="social-btn" href="https://volpsound.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpsound.gumroad.com/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=store_ko" target="_blank" rel="noopener noreferrer">Gumroad</a>
+                <a class="social-btn" href="https://volpcsinfo.github.io/volpsound-hub/ko/gumroad/?utm_source=volpsoundm&amp;utm_medium=social&amp;utm_campaign=hub_ko" target="_blank" rel="noopener noreferrer">VolpSound Hub</a>
                 <a class="social-btn" href="https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp" target="_blank" rel="noopener noreferrer">App Android</a>
                 <a class="social-btn" href="https://music.apple.com/es/artist/volpsound/1885946987" target="_blank" rel="noopener noreferrer">Apple Music</a>
                 <a class="social-btn" href="https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A" target="_blank" rel="noopener noreferrer">Spotify</a>
@@ -269,6 +351,7 @@
             <nav class="lang-footer-nav" aria-label="Languages">
                 <a href="../" hreflang="en" class="lang-pill">🇺🇸 English</a> <a href="../es/" hreflang="es" class="lang-pill">🇪🇸 Español</a> <a href="../de/" hreflang="de" class="lang-pill">🇩🇪 Deutsch</a> <a href="../fr/" hreflang="fr" class="lang-pill">🇫🇷 Français</a> <a href="../it/" hreflang="it" class="lang-pill">🇮🇹 Italiano</a> <a href="../pt/" hreflang="pt" class="lang-pill">🇧🇷 Português</a> <a href="../ja/" hreflang="ja" class="lang-pill">🇯🇵 日本語</a> <a href="../ko/" hreflang="ko" class="lang-pill active">🇰🇷 한국어</a> <a href="../ar/" hreflang="ar" class="lang-pill">🇸🇦 العربية</a> <a href="../tr/" hreflang="tr" class="lang-pill">🇹🇷 Türkçe</a> <a href="../ru/" hreflang="ru" class="lang-pill">🇷🇺 Русский</a> <a href="../nl/" hreflang="nl" class="lang-pill">🇳🇱 Nederlands</a> <a href="../el/" hreflang="el" class="lang-pill">🇬🇷 Ελληνικά</a> <a href="../hi/" hreflang="hi" class="lang-pill">🇮🇳 हिन्दी</a> <a href="../zh/" hreflang="zh" class="lang-pill">🇨🇳 简体中文</a> <a href="../sv/" hreflang="sv" class="lang-pill">🇸🇪 Svenska</a>
             </nav>
+            <p class="home-disclaimer">휴식, 집중, 사운드 마스킹을 위한 기능성 오디오입니다. 의료기기가 아니며 전문적인 진료를 대체하지 않습니다. 볼륨은 낮게 유지하세요.</p>
             <p class="copyright" id="ui-copyright">© 2026 VolpSound Audio. All rights reserved.</p>
         </footer>
     </main>
