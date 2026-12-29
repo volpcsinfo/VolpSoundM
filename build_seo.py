@@ -15,7 +15,7 @@ URLS = {
     "app": "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp",
     "gumroadStore": "https://volpsound.gumroad.com",
     "spotify": "https://open.spotify.com/intl-es/artist/13FTmj2I6k1Cp0mE8f2nvO?si=wnLcuiNARVCcVZN-f3CS2A",
-    "apple": "https://music.apple.com/es/artist/volpsound/1885946987",
+    "apple": "https://music.apple.com/artist/volpsound/1885946987",
     "gNotchExt": "https://volpsound.gumroad.com/l/oxpgry",
     "gHighFreq": "https://volpsound.gumroad.com/l/flkeeh",
     "gExtAmbient": "https://volpsound.gumroad.com/l/mlkgtv",
