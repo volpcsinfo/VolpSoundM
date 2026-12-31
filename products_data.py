@@ -1,216 +1,206 @@
 # -*- coding: utf-8 -*-
-"""Catálogo de productos de Gumroad (fuente única de nombre, precio, enlace y descripción).
+"""Catálogo de productos de Gumroad (fuente única de nombre, precio, categoría, enlace y descripción).
 
 Para cambiar un precio o nombre edita PRODUCTS; para cambiar una descripción edita DESC.
-Los nombres y precios son iguales en todos los idiomas (como en Gumroad).
-Orden = orden en que aparecen en la página de inicio.
+Lenguaje no médico en los 16 idiomas, precios y recuento de pistas verificados (29-dic-2026).
 """
 
-# clave -> (url, nombre, precio mostrado, icono)
+# clave -> (url, nombre, precio mostrado, categoria, specs_en, featured_rank)
 PRODUCTS = {
-    "Free":       ("https://volpsound.gumroad.com/l/free-sampler", "VolpSound Free Acoustic Notch & Color Noise Starter Pack (3 Extended WAVs)", None, "🎁"),
-    "AllAccess":  ("https://volpsound.gumroad.com/l/all-access", "VolpSound All-Access Bundle: Complete Acoustic Notch & Ambient WAV Library (6 Packs • 68 Tracks)", "$19.99 USD", "🎁"),
-    "NotchExt":   ("https://volpsound.gumroad.com/l/oxpgry", "VolpSound 4.0–12.0 kHz Extended Acoustic Notch Pack (17 WAV Tracks • 3m30s)", "$10 USD", "🎚️"),
-    "HighFreq":   ("https://volpsound.gumroad.com/l/flkeeh", "VolpSound 11.5 & 12.0 kHz High-Frequency Acoustic Notch Pack (6 WAV Loops • White, Green & Blue Noise)", "$4 USD", "🔔"),
-    "Clinical":   ("https://volpsound.gumroad.com/l/bdhtq", "VolpSound 4–11 kHz Acoustic Notch Loop Pack (19 Seamless 60s WAVs)", "$7 USD", "🔁"),
-    "Long":       ("https://volpsound.gumroad.com/l/uoymaj", "VolpSound 1h & 3h Ambient, Rain & Color Noise WAV Pack (5 Long-Form Tracks)", "$9 USD", "🌧️"),
-    "ExtAmbient": ("https://volpsound.gumroad.com/l/mlkgtv", "VolpSound 3.5-Min Seamless Ambient, Fan, Rain & Color Noise WAV Pack (9 Loops)", "$5 USD", "🎬"),
-    "Ultimate":   ("https://volpsound.gumroad.com/l/wnuwyt", "VolpSound Color Noise & Everyday Ambient 60s Loop Pack (12 Seamless WAVs)", "$5 USD", "🌙"),
+    "Free":       ("https://volpsound.gumroad.com/l/free-sampler", "Free Acoustic Notch & Color Noise Starter Pack", None,       "free",    "3 extended WAVs", 1),
+    "AllAccess":  ("https://volpsound.gumroad.com/l/all-access",   "All-Access Bundle: Complete WAV Library",        "$19.99",   "bundle",  "6 packs · 68 WAVs", 2),
+    "NotchExt":   ("https://volpsound.gumroad.com/l/oxpgry",       "4.0–12.0 kHz Extended Acoustic Notch Pack",      "$10",      "notch",   "17 WAVs · 3m30s", 3),
+    "Long":       ("https://volpsound.gumroad.com/l/uoymaj",       "1h & 3h Ambient, Rain & Color Noise Pack",       "$9",       "ambient", "5 long-form WAVs", 4),
+    "Clinical":   ("https://volpsound.gumroad.com/l/bdhtq",        "4–11 kHz Acoustic Notch Loop Pack",              "$7",       "notch",   "19 loops · 60s WAV", 5),
+    "ExtAmbient": ("https://volpsound.gumroad.com/l/mlkgtv",       "3.5-Min Seamless Ambient, Fan & Rain Loops",     "$5",       "ambient", "9 loops · 3m30s WAV", 6),
+    "Ultimate":   ("https://volpsound.gumroad.com/l/wnuwyt",       "Color Noise & Everyday Ambient 60s Loops",       "$5",       "ambient", "12 loops · 60s WAV", 7),
+    "HighFreq":   ("https://volpsound.gumroad.com/l/flkeeh",       "11.5 & 12.0 kHz High-Frequency Notch Pack",      "$4",       "notch",   "6 loops · W/G/B noise", 8),
 }
 
-# Descripciones por idioma (BabySleep conserva la descripción original de build_seo.py)
+# Clave -> slug de Gumroad (para cruces desde el buscador de frecuencias)
+PRODUCT_SLUG = {k: v[0].rstrip("/").split("/")[-1] for k, v in PRODUCTS.items()}
+
+# Descripciones limpias, profesionales y no médicas en los 16 idiomas
 DESC = {
- "en": {
-  "Free": 'Free starter pack with 3 extended WAV tracks of acoustic notch and color noise, to try the sound before choosing a pack.',
-  "NotchExt": "17 notch-filtered WAV tracks of 3:30 across 4.0–12.0 kHz for tinnitus masking and sound-therapy listening.",
-  "HighFreq": "6 WAV loops with notches at 11.5 and 12.0 kHz, in white, green and blue noise, for high-pitched tinnitus.",
-  "Clinical": "19 seamless 60-second notch-filtered WAV loops covering 4–11 kHz for masking and sound-therapy listening.",
-  "Long": "5 long-form WAV tracks (1 and 3 hours) of ambient, rain and color noise for sleep, study and background listening.",
-  "ExtAmbient": "9 seamless 3.5-minute WAV loops of ambient, fan, rain and color noise for sleep, focus, video and podcasts.",
-  "Ultimate": "12 seamless 60-second WAV loops of color noise and everyday ambience for focus, relaxation and sleep.",
- },
- "es": {
-  "Free": 'Pack gratuito con 3 pistas WAV extendidas de notch acústico y ruido de color para probar el sonido antes de elegir un pack.',
-  "NotchExt": "17 pistas WAV de 3:30 con filtro notch entre 4.0 y 12.0 kHz para enmascarar el tinnitus y escuchar en terapia de sonido.",
-  "HighFreq": "6 bucles WAV con muesca en 11.5 y 12.0 kHz, en ruido blanco, verde y azul, para tinnitus de tono agudo.",
-  "Clinical": "19 bucles WAV sin cortes de 60 segundos con filtro notch entre 4 y 11 kHz para enmascarar y escuchar en terapia de sonido.",
-  "Long": "5 pistas WAV largas (1 y 3 horas) de ambiente, lluvia y ruidos de color para dormir, estudiar y escuchar de fondo.",
-  "ExtAmbient": "9 bucles WAV sin cortes de 3.5 minutos de ambiente, ventilador, lluvia y ruidos de color para dormir, concentrarte, editar video y podcasts.",
-  "Ultimate": "12 bucles WAV sin cortes de 60 segundos de ruidos de color y ambientes cotidianos para concentrarte, relajarte y dormir.",
- },
- "de": {
-  "Free": 'Kostenloses Starterpaket mit 3 langen WAV-Tracks aus akustischem Notch und Farbrauschen, um den Klang vor der Paketwahl zu testen.',
-  "NotchExt": "17 Notch-gefilterte WAV-Tracks à 3:30 von 4,0 bis 12,0 kHz zur Tinnitus-Maskierung und für die Klangtherapie.",
-  "HighFreq": "6 WAV-Loops mit Kerben bei 11,5 und 12,0 kHz in weißem, grünem und blauem Rauschen für hohen Tinnitus.",
-  "Clinical": "19 nahtlose 60-Sekunden-WAV-Loops mit Notch-Filter von 4 bis 11 kHz zur Maskierung und für die Klangtherapie.",
-  "Long": "5 lange WAV-Tracks (1 und 3 Stunden) mit Ambient, Regen und Farbrauschen zum Schlafen, Lernen und Hintergrundhören.",
-  "ExtAmbient": "9 nahtlose 3,5-Minuten-WAV-Loops mit Ambient, Ventilator, Regen und Farbrauschen für Schlaf, Fokus, Video und Podcasts.",
-  "Ultimate": "12 nahtlose 60-Sekunden-WAV-Loops mit Farbrauschen und Alltags-Ambience für Fokus, Entspannung und Schlaf.",
- },
- "fr": {
-  "Free": 'Pack de démarrage gratuit avec 3 longues pistes WAV de notch acoustique et de bruit coloré pour essayer le son avant de choisir un pack.',
-  "NotchExt": "17 pistes WAV de 3:30 avec filtre notch de 4,0 à 12,0 kHz pour masquer les acouphènes et écouter en thérapie sonore.",
-  "HighFreq": "6 boucles WAV avec encoche à 11,5 et 12,0 kHz, en bruit blanc, vert et bleu, pour les acouphènes aigus.",
-  "Clinical": "19 boucles WAV fluides de 60 secondes avec filtre notch de 4 à 11 kHz pour le masquage et la thérapie sonore.",
-  "Long": "5 longues pistes WAV (1 et 3 heures) d'ambiance, de pluie et de bruits colorés pour dormir, étudier et écouter en fond.",
-  "ExtAmbient": "9 boucles WAV fluides de 3,5 minutes d'ambiance, ventilateur, pluie et bruits colorés pour dormir, se concentrer, la vidéo et les podcasts.",
-  "Ultimate": "12 boucles WAV fluides de 60 secondes de bruits colorés et d'ambiances du quotidien pour se concentrer, se détendre et dormir.",
- },
- "it": {
-  "Free": 'Pack iniziale gratuito con 3 tracce WAV estese di notch acustico e rumore colorato per provare il suono prima di scegliere un pack.',
-  "NotchExt": "17 tracce WAV da 3:30 con filtro notch tra 4,0 e 12,0 kHz per mascherare gli acufeni e ascoltare in terapia del suono.",
-  "HighFreq": "6 loop WAV con notch a 11,5 e 12,0 kHz, in rumore bianco, verde e blu, per acufeni di tono acuto.",
-  "Clinical": "19 loop WAV continui da 60 secondi con filtro notch tra 4 e 11 kHz per mascheramento e terapia del suono.",
-  "Long": "5 tracce WAV lunghe (1 e 3 ore) di ambient, pioggia e rumori colorati per dormire, studiare e ascoltare in sottofondo.",
-  "ExtAmbient": "9 loop WAV continui da 3,5 minuti di ambient, ventilatore, pioggia e rumori colorati per dormire, concentrarsi, video e podcast.",
-  "Ultimate": "12 loop WAV continui da 60 secondi di rumori colorati e atmosfere quotidiane per concentrarsi, rilassarsi e dormire.",
- },
- "pt": {
-  "Free": 'Pack inicial gratuito com 3 faixas WAV estendidas de notch acústico e ruído colorido para testar o som antes de escolher um pack.',
-  "NotchExt": "17 faixas WAV de 3:30 com filtro notch entre 4,0 e 12,0 kHz para mascarar o zumbido e ouvir em terapia sonora.",
-  "HighFreq": "6 loops WAV com notch em 11,5 e 12,0 kHz, em ruído branco, verde e azul, para zumbido de tom agudo.",
-  "Clinical": "19 loops WAV contínuos de 60 segundos com filtro notch entre 4 e 11 kHz para mascaramento e terapia sonora.",
-  "Long": "5 faixas WAV longas (1 e 3 horas) de ambiente, chuva e ruídos coloridos para dormir, estudar e ouvir ao fundo.",
-  "ExtAmbient": "9 loops WAV contínuos de 3,5 minutos de ambiente, ventilador, chuva e ruídos coloridos para dormir, focar, vídeo e podcasts.",
-  "Ultimate": "12 loops WAV contínuos de 60 segundos de ruídos coloridos e ambientes do dia a dia para focar, relaxar e dormir.",
- },
- "ja": {
-  "Free": 'アコースティックノッチとカラーノイズの延長WAV 3トラックを収録した無料スターターパック。パックを選ぶ前にお試しいただけます。',
-  "NotchExt": "4.0〜12.0kHzをカバーするノッチ加工の3分30秒WAV 17トラック。耳鳴りのマスキングや音響療法向けのリスニングに。",
-  "HighFreq": "11.5kHzと12.0kHzにノッチを設けたWAVループ6本（ホワイト・グリーン・ブルーノイズ）。高音の耳鳴り向け。",
-  "Clinical": "4〜11kHzをカバーする、継ぎ目のない60秒のノッチ加工WAVループ19本。マスキングや音響療法のリスニングに。",
-  "Long": "アンビエント、雨音、カラーノイズの1時間・3時間の長尺WAV 5トラック。睡眠、勉強、BGMに。",
-  "ExtAmbient": "アンビエント、ファン、雨音、カラーノイズの3.5分シームレスWAVループ9本。睡眠、集中、動画やポッドキャストに。",
-  "Ultimate": "カラーノイズと日常のアンビエンスの60秒シームレスWAVループ12本。集中、リラックス、睡眠に。",
- },
- "ko": {
-  "Free": '어쿠스틱 노치와 컬러 노이즈의 확장 WAV 트랙 3개가 담긴 무료 스타터 팩. 팩을 고르기 전에 소리를 먼저 들어보세요.',
-  "NotchExt": "4.0~12.0kHz를 아우르는 노치 필터 3분 30초 WAV 트랙 17개. 이명 마스킹과 사운드 테라피 청취용.",
-  "HighFreq": "11.5kHz와 12.0kHz에 노치를 적용한 WAV 루프 6개(화이트·그린·블루 노이즈). 높은 음의 이명용.",
-  "Clinical": "4~11kHz를 아우르는 끊김 없는 60초 노치 필터 WAV 루프 19개. 마스킹과 사운드 테라피 청취용.",
-  "Long": "앰비언트, 빗소리, 컬러 노이즈의 1시간·3시간 장편 WAV 트랙 5개. 수면, 공부, 배경 청취용.",
-  "ExtAmbient": "앰비언트, 선풍기, 빗소리, 컬러 노이즈의 3.5분 끊김 없는 WAV 루프 9개. 수면, 집중, 영상, 팟캐스트용.",
-  "Ultimate": "컬러 노이즈와 일상 앰비언스의 끊김 없는 60초 WAV 루프 12개. 집중, 휴식, 수면용.",
- },
- "ar": {
-  "Free": 'حزمة تمهيدية مجانية تضم 3 مقاطع WAV ممتدة من النوتش الصوتي والضوضاء الملونة لتجربة الصوت قبل اختيار حزمة.',
-  "NotchExt": "17 مقطع WAV بمرشح نوتش مدة كل منها 3:30 بين 4.0 و12.0 كيلوهرتز لإخفاء طنين الأذن والاستماع ضمن العلاج بالصوت.",
-  "HighFreq": "6 حلقات WAV بفجوات عند 11.5 و12.0 كيلوهرتز بالضوضاء البيضاء والخضراء والزرقاء لطنين الأذن عالي النغمة.",
-  "Clinical": "19 حلقة WAV متصلة مدة كل منها 60 ثانية بمرشح نوتش بين 4 و11 كيلوهرتز للإخفاء والعلاج بالصوت.",
-  "Long": "5 مقاطع WAV طويلة (ساعة وثلاث ساعات) من الأجواء والمطر والضوضاء الملونة للنوم والدراسة والاستماع في الخلفية.",
-  "ExtAmbient": "9 حلقات WAV متصلة مدة كل منها 3.5 دقائق من الأجواء والمروحة والمطر والضوضاء الملونة للنوم والتركيز والفيديو والبودكاست.",
-  "Ultimate": "12 حلقة WAV متصلة مدة كل منها 60 ثانية من الضوضاء الملونة وأجواء الحياة اليومية للتركيز والاسترخاء والنوم.",
- },
- "tr": {
-  "Free": 'Bir paket seçmeden önce sesi denemek için akustik notch ve renkli gürültüden 3 uzun WAV parça içeren ücretsiz başlangıç paketi.',
-  "NotchExt": "4,0–12,0 kHz aralığında notch filtreli 3:30'luk 17 WAV parça; kulak çınlaması maskeleme ve ses terapisi dinlemesi için.",
-  "HighFreq": "11,5 ve 12,0 kHz'de çentikli, beyaz, yeşil ve mavi gürültülü 6 WAV döngü; tiz kulak çınlaması için.",
-  "Clinical": "4–11 kHz aralığında notch filtreli, kesintisiz 60 saniyelik 19 WAV döngü; maskeleme ve ses terapisi için.",
-  "Long": "Uyku, ders çalışma ve arka plan dinlemesi için ambiyans, yağmur ve renkli gürültüden 1 ve 3 saatlik 5 uzun WAV parça.",
-  "ExtAmbient": "Uyku, odaklanma, video ve podcast için ambiyans, vantilatör, yağmur ve renkli gürültüden 3,5 dakikalık 9 kesintisiz WAV döngü.",
-  "Ultimate": "Odaklanma, rahatlama ve uyku için renkli gürültü ve gündelik ambiyanstan 60 saniyelik 12 kesintisiz WAV döngü.",
- },
- "ru": {
-  "Free": 'Бесплатный стартовый пакет из 3 расширенных WAV-треков с акустическим notch и цветными шумами, чтобы попробовать звук перед выбором пакета.',
-  "NotchExt": "17 WAV-треков по 3:30 с режекторным фильтром в диапазоне 4,0–12,0 кГц для маскировки тиннитуса и звуковой терапии.",
-  "HighFreq": "6 WAV-лупов с режекцией на 11,5 и 12,0 кГц в белом, зелёном и синем шуме для высокого тиннитуса.",
-  "Clinical": "19 бесшовных 60-секундных WAV-лупов с режекторным фильтром 4–11 кГц для маскировки и звуковой терапии.",
-  "Long": "5 длинных WAV-треков (1 и 3 часа) с эмбиентом, дождём и цветными шумами для сна, учёбы и фонового прослушивания.",
-  "ExtAmbient": "9 бесшовных 3,5-минутных WAV-лупов с эмбиентом, вентилятором, дождём и цветными шумами для сна, концентрации, видео и подкастов.",
-  "Ultimate": "12 бесшовных 60-секундных WAV-лупов с цветными шумами и повседневным эмбиентом для концентрации, расслабления и сна.",
- },
- "nl": {
-  "Free": 'Gratis startpakket met 3 uitgebreide WAV-tracks met akoestische notch en gekleurde ruis om het geluid te proberen voordat je een pakket kiest.',
-  "NotchExt": "17 notch-gefilterde WAV-tracks van 3:30 tussen 4,0 en 12,0 kHz voor tinnitusmaskering en geluidstherapie.",
-  "HighFreq": "6 WAV-loops met inkepingen bij 11,5 en 12,0 kHz in witte, groene en blauwe ruis voor hoge tinnitus.",
-  "Clinical": "19 naadloze WAV-loops van 60 seconden met notchfilter van 4 tot 11 kHz voor maskering en geluidstherapie.",
-  "Long": "5 lange WAV-tracks (1 en 3 uur) met ambient, regen en gekleurde ruis om te slapen, studeren en op de achtergrond te luisteren.",
-  "ExtAmbient": "9 naadloze WAV-loops van 3,5 minuut met ambient, ventilator, regen en gekleurde ruis voor slaap, focus, video en podcasts.",
-  "Ultimate": "12 naadloze WAV-loops van 60 seconden met gekleurde ruis en alledaagse ambient voor focus, ontspanning en slaap.",
- },
- "el": {
-  "Free": 'Δωρεάν πακέτο εκκίνησης με 3 εκτεταμένα κομμάτια WAV ακουστικού notch και έγχρωμου θορύβου για να δοκιμάσετε τον ήχο πριν επιλέξετε πακέτο.',
-  "NotchExt": "17 κομμάτια WAV διάρκειας 3:30 με φίλτρο notch από 4,0 έως 12,0 kHz για κάλυψη του εμβοού και ακρόαση ηχοθεραπείας.",
-  "HighFreq": "6 WAV loops με εγκοπές στα 11,5 και 12,0 kHz σε λευκό, πράσινο και μπλε θόρυβο για εμβοές υψηλής συχνότητας.",
-  "Clinical": "19 αδιάκοπα WAV loops των 60 δευτερολέπτων με φίλτρο notch από 4 έως 11 kHz για κάλυψη και ηχοθεραπεία.",
-  "Long": "5 μεγάλης διάρκειας κομμάτια WAV (1 και 3 ώρες) με ambient, βροχή και έγχρωμους θορύβους για ύπνο, μελέτη και ακρόαση στο παρασκήνιο.",
-  "ExtAmbient": "9 αδιάκοπα WAV loops των 3,5 λεπτών με ambient, ανεμιστήρα, βροχή και έγχρωμους θορύβους για ύπνο, συγκέντρωση, βίντεο και podcast.",
-  "Ultimate": "12 αδιάκοπα WAV loops των 60 δευτερολέπτων με έγχρωμους θορύβους και καθημερινό ambient για συγκέντρωση, χαλάρωση και ύπνο.",
- },
- "hi": {
-  "Free": 'एकॉस्टिक नॉच और कलर नॉइज़ के 3 विस्तारित WAV ट्रैक वाला मुफ़्त स्टार्टर पैक, पैक चुनने से पहले आवाज़ आज़माने के लिए।',
-  "NotchExt": "4.0–12.0 kHz में नॉच फ़िल्टर वाले 3:30 के 17 WAV ट्रैक, टिनिटस मास्किंग और साउंड थेरेपी सुनने के लिए।",
-  "HighFreq": "11.5 और 12.0 kHz पर नॉच वाले 6 WAV लूप (व्हाइट, ग्रीन और ब्लू नॉइज़), ऊँची पिच वाली टिनिटस के लिए।",
-  "Clinical": "4–11 kHz में नॉच फ़िल्टर वाले बिना जोड़ के 60 सेकंड के 19 WAV लूप, मास्किंग और साउंड थेरेपी के लिए।",
-  "Long": "नींद, पढ़ाई और बैकग्राउंड सुनने के लिए एम्बिएंट, बारिश और कलर नॉइज़ के 1 और 3 घंटे के 5 लंबे WAV ट्रैक।",
-  "ExtAmbient": "नींद, फ़ोकस, वीडियो और पॉडकास्ट के लिए एम्बिएंट, पंखा, बारिश और कलर नॉइज़ के 3.5 मिनट के 9 सहज WAV लूप।",
-  "Ultimate": "फ़ोकस, आराम और नींद के लिए कलर नॉइज़ और रोज़मर्रा के माहौल के 60 सेकंड के 12 सहज WAV लूप।",
- },
- "zh": {
-  "Free": '免费入门包，含 3 条声学陷波与彩色噪音的加长 WAV 音轨，可在选购音频包之前先试听。',
-  "NotchExt": "17 条覆盖 4.0–12.0 kHz、每条 3 分 30 秒的陷波滤波 WAV 音轨，适用于耳鸣掩蔽和声音疗法聆听。",
-  "HighFreq": "6 个在 11.5 和 12.0 kHz 设有陷波的 WAV 循环（白噪音、绿噪音、蓝噪音），适合高音调耳鸣。",
-  "Clinical": "19 个覆盖 4–11 kHz 的无缝 60 秒陷波滤波 WAV 循环，用于掩蔽和声音疗法聆听。",
-  "Long": "5 条 1 小时和 3 小时的长篇 WAV 音轨，包含环境音、雨声和彩色噪音，适合睡眠、学习和背景聆听。",
-  "ExtAmbient": "9 个 3.5 分钟的无缝 WAV 循环，包含环境音、风扇声、雨声和彩色噪音，适合睡眠、专注、视频和播客。",
-  "Ultimate": "12 个 60 秒的无缝 WAV 循环，包含彩色噪音和日常环境音，适合专注、放松和睡眠。",
- },
- "sv": {
-  "Free": 'Gratis startpaket med 3 utökade WAV-spår med akustisk notch och färgat brus, så att du kan prova ljudet innan du väljer ett paket.',
-  "NotchExt": "17 notch-filtrerade WAV-spår på 3:30 mellan 4,0 och 12,0 kHz för tinnitusmaskering och ljudterapi.",
-  "HighFreq": "6 WAV-loopar med notch vid 11,5 och 12,0 kHz i vitt, grönt och blått brus för ljus tinnitus.",
-  "Clinical": "19 sömlösa WAV-loopar på 60 sekunder med notch-filter mellan 4 och 11 kHz för maskering och ljudterapi.",
-  "Long": "5 långa WAV-spår (1 och 3 timmar) med ambient, regn och färgat brus för sömn, studier och bakgrundslyssning.",
-  "ExtAmbient": "9 sömlösa WAV-loopar på 3,5 minuter med ambient, fläkt, regn och färgat brus för sömn, fokus, video och podcasts.",
-  "Ultimate": "12 sömlösa WAV-loopar på 60 sekunder med färgat brus och vardagsambient för fokus, avslappning och sömn.",
- },
+    "en": {
+        "Free": "Try 3 extended uncompressed WAV tracks of acoustic notch and color noise at $0+ before choosing a full pack.",
+        "AllAccess": "Every single pack in one download: 6 packs and 68 WAV files of acoustic notch, rain, ambient, and color noise. $40 value.",
+        "NotchExt": "17 notch-filtered WAV tracks (3:30 each) covering 4.0–12.0 kHz for focused listening and sound masking.",
+        "Long": "5 long-form WAV files (1 hour and 3 hours) of steady rain, ambient textures, and color noise for uninterrupted sleep or work.",
+        "Clinical": "19 seamless 60-second notch-filtered WAV loops across 4–11 kHz designed for clean offline looping.",
+        "ExtAmbient": "9 seamless 3.5-minute WAV loops featuring fan, rain, ambient soundscapes, and color noise for sleep, focus, or editing.",
+        "Ultimate": "12 seamless 60-second WAV loops of balanced color noise and everyday acoustics for focus, rest, and media projects.",
+        "HighFreq": "6 high-frequency notch WAV loops centered at 11.5 and 12.0 kHz in white, green, and blue noise.",
+    },
+    "es": {
+        "Free": "Prueba 3 pistas WAV extendidas de filtro notch acústico y ruido de color desde $0+ antes de elegir un pack completo.",
+        "AllAccess": "Los 6 packs en una sola descarga: 68 archivos WAV de notch acústico, lluvia, ambiente y ruidos de color. Valor individual: $40.",
+        "NotchExt": "17 pistas WAV de 3:30 con filtro notch entre 4.0 y 12.0 kHz para enmascaramiento sonoro y escucha enfocada.",
+        "Long": "5 pistas WAV largas (1 h y 3 h) de lluvia, ambiente y ruidos de color para dormir, estudiar o trabajar sin cortes.",
+        "Clinical": "19 bucles WAV continuos de 60 segundos con filtro notch entre 4 y 11 kHz para reproducción offline limpia.",
+        "ExtAmbient": "9 bucles WAV continuos de 3.5 minutos con ventilador, lluvia, ambiente y ruidos de color para descanso, enfoque o video.",
+        "Ultimate": "12 bucles WAV continuos de 60 segundos de ruidos de color y ambientes cotidianos para enfoque, descanso y edición.",
+        "HighFreq": "6 bucles WAV de alta frecuencia con muesca en 11.5 y 12.0 kHz en ruido blanco, verde y azul.",
+    },
+    "de": {
+        "Free": "Teste 3 lange, unkomprimierte WAV-Tracks mit akustischem Notch und Farbrauschen ab $0+ vor dem Kauf.",
+        "AllAccess": "Alle 6 Pakete in einem Download: 68 WAV-Dateien mit Notch, Regen, Ambient und Farbrauschen. Einzelwert: $40.",
+        "NotchExt": "17 Notch-gefilterte WAV-Tracks (je 3:30) von 4,0 bis 12,0 kHz für Klangmaskierung und konzentriertes Hören.",
+        "Long": "5 lange WAV-Tracks (1 h und 3 h) mit Regen, Ambient und Farbrauschen für unterbrechungsfreien Schlaf oder Fokus.",
+        "Clinical": "19 nahtlose 60-Sekunden-WAV-Loops mit Notch-Filter (4–11 kHz) für sauberes Offline-Looping.",
+        "ExtAmbient": "9 nahtlose 3,5-Minuten-WAV-Loops mit Ventilator, Regen, Ambient und Farbrauschen für Schlaf, Fokus und Medien.",
+        "Ultimate": "12 nahtlose 60-Sekunden-WAV-Loops mit Farbrauschen und Alltags-Ambience für Fokus, Ruhe und Projekte.",
+        "HighFreq": "6 Hochfrequenz-Notch-Loops bei 11,5 und 12,0 kHz in weißem, grünem und blauem Rauschen.",
+    },
+    "fr": {
+        "Free": "Essayez 3 longues pistes WAV non compressées de notch acoustique et bruit coloré dès 0 $+ avant de choisir un pack.",
+        "AllAccess": "Les 6 packs réunis en un seul téléchargement : 68 pistes WAV (notch, pluie, ambiance, bruits colorés). Valeur : 40 $.",
+        "NotchExt": "17 pistes WAV de 3:30 filtrées en coupe-bande (4,0 à 12,0 kHz) pour le masquage sonore et l'écoute ciblée.",
+        "Long": "5 longues pistes WAV (1 h et 3 h) de pluie, ambiance et bruits colorés pour dormir ou travailler sans coupure.",
+        "Clinical": "19 boucles WAV continues de 60 s avec filtre notch (4–11 kHz) pour une lecture hors ligne fluide.",
+        "ExtAmbient": "9 boucles WAV de 3,5 min (ventilateur, pluie, ambiance, bruits colorés) pour le repos, la concentration et le montage.",
+        "Ultimate": "12 boucles WAV de 60 s de bruits colorés et ambiances du quotidien pour focus, détente et vidéo.",
+        "HighFreq": "6 boucles WAV haute fréquence centrées sur 11,5 et 12,0 kHz en bruit blanc, vert et bleu.",
+    },
+    "it": {
+        "Free": "Prova 3 tracce WAV estese non compresse con notch acustico e rumore colorato da $0+ prima di scegliere un pack.",
+        "AllAccess": "Tutti e 6 i pack in un unico download: 68 file WAV tra notch, pioggia, ambient e rumori colorati. Valore: $40.",
+        "NotchExt": "17 tracce WAV da 3:30 con filtro notch tra 4,0 e 12,0 kHz per mascheramento sonoro e ascolto mirato.",
+        "Long": "5 tracce WAV lunghe (1 h e 3 h) di pioggia, ambient e rumori colorati per sonno e studio senza interruzioni.",
+        "Clinical": "19 loop WAV continui da 60 secondi con filtro notch (4–11 kHz) per riproduzione offline fluida.",
+        "ExtAmbient": "9 loop WAV continui da 3,5 min con ventilatore, pioggia, ambient e rumori colorati per relax, focus e video.",
+        "Ultimate": "12 loop WAV continui da 60 s di rumori colorati e atmosfere quotidiane per concentrazione e riposo.",
+        "HighFreq": "6 loop WAV ad alta frequenza con notch a 11,5 e 12,0 kHz in rumore bianco, verde e blu.",
+    },
+    "pt": {
+        "Free": "Teste 3 faixas WAV estendidas sem compressão de notch acústico e ruído colorido por $0+ antes de escolher um pacote.",
+        "AllAccess": "Todos os 6 pacotes em um único download: 68 arquivos WAV de notch, chuva, ambiente e ruídos coloridos. Valor: $40.",
+        "NotchExt": "17 faixas WAV de 3:30 com filtro notch entre 4,0 e 12,0 kHz para mascaramento sonoro e escuta focada.",
+        "Long": "5 faixas WAV longas (1 h e 3 h) de chuva, ambiente e ruídos coloridos para sono ou foco sem cortes.",
+        "Clinical": "19 loops WAV contínuos de 60 s com filtro notch (4–11 kHz) para reprodução offline limpa.",
+        "ExtAmbient": "9 loops WAV contínuos de 3,5 min com ventilador, chuva, ambiente e ruídos coloridos para descanso, foco e vídeo.",
+        "Ultimate": "12 loops WAV contínuos de 60 s de ruídos coloridos e ambientes cotidianos para foco e relaxamento.",
+        "HighFreq": "6 loops WAV de alta frequência com notch em 11,5 e 12,0 kHz em ruído branco, verde e azul.",
+    },
+    "ja": {
+        "Free": "購入前にアコースティックノッチとカラーノイズの非圧縮WAV 3トラックを $0+ でお試しいただけます。",
+        "AllAccess": "全6パック・68本のWAVをひとつに収録（ノッチ・雨音・アンビエント・カラーノイズ）。単品合計 $40 相当。",
+        "NotchExt": "4.0〜12.0 kHz をカバーする3分30秒のノッチ加工WAV 17トラック。集中・マスキングリスニングに。",
+        "Long": "雨音・アンビエント・カラーノイズの1時間・3時間長尺WAV 5本。睡眠や作業の連続再生に最適。",
+        "Clinical": "4〜11 kHz をカバーする継ぎ目なし60秒ノッチWAVループ 19本。オフライン再生向け。",
+        "ExtAmbient": "ファン・雨音・アンビエント・カラーノイズの3.5分シームレスWAVループ 9本。睡眠・作業・動画制作に。",
+        "Ultimate": "カラーノイズと日常アンビエンスの60秒シームレスWAVループ 12本。集中・リラックス・制作向け。",
+        "HighFreq": "11.5 kHz と 12.0 kHz にノッチを設けた高音域WAVループ 6本（ホワイト・グリーン・ブルーノイズ）。",
+    },
+    "ko": {
+        "Free": "전체 팩을 고르기 전에 어쿠스틱 노치와 컬러 노이즈 무압축 WAV 3트랙을 $0+ 로 먼저 체험해 보세요.",
+        "AllAccess": "6개 팩, 총 68개 WAV 파일 한 번에 다운로드(노치·빗소리·앰비언트·컬러 노이즈). 개별 구매 시 $40 상당.",
+        "NotchExt": "4.0~12.0 kHz 대역의 3분 30초 노치 필터 WAV 트랙 17개. 사운드 마스킹 및 집중 청취용.",
+        "Long": "빗소리·앰비언트·컬러 노이즈의 1시간·3시간 장편 WAV 5트랙. 끊김 없는 수면 및 작업용.",
+        "Clinical": "4~11 kHz 노치 필터가 적용된 끊김 없는 60초 WAV 루프 19개. 오프라인 반복 재생에 적합.",
+        "ExtAmbient": "선풍기·빗소리·앰비언트·컬러 노이즈의 3.5분 심리스 WAV 루프 9개. 수면·집중·영상 제작용.",
+        "Ultimate": "컬러 노이즈와 일상 앰비언스의 60초 심리스 WAV 루프 12개. 집중·휴식·콘텐츠 제작용.",
+        "HighFreq": "11.5 및 12.0 kHz에 노치를 적용한 고주파 WAV 루프 6개(화이트·그린·블루 노이즈).",
+    },
+    "ar": {
+        "Free": "جرّب 3 مقاطع WAV غير مضغوطة من النوتش الصوتي والضوضاء الملونة بسعر $0+ قبل اختيار الحزمة الكاملة.",
+        "AllAccess": "جميع الحزم الست في تنزيل واحد: 68 ملف WAV للنوتش والمطر والأجواء والضوضاء الملونة. القيمة الفردية: $40.",
+        "NotchExt": "17 مقطع WAV مدة كل منها 3:30 بمرشح نوتش بين 4.0 و12.0 كيلوهرتز لإخفاء الصوت والتركيز.",
+        "Long": "5 مقاطع WAV طويلة (ساعة و3 ساعات) من المطر والأجواء والضوضاء الملونة للنوم أو العمل بدون انقطاع.",
+        "Clinical": "19 حلقة WAV متصلة مدة 60 ثانية بمرشح نوتش بين 4 و11 كيلوهرتز للتشغيل دون اتصال.",
+        "ExtAmbient": "9 حلقات WAV متصلة مدة 3.5 دقائق للمروحة والمطر والأجواء والضوضاء الملونة للراحة والمونتاج.",
+        "Ultimate": "12 حلقة WAV متصلة مدة 60 ثانية للضوضاء الملونة والأجواء اليومية للتركيز والهدوء.",
+        "HighFreq": "6 حلقات WAV عالية التردد عند 11.5 و12.0 كيلوهرتز بالضوضاء البيضاء والخضراء والزرقاء.",
+    },
+    "tr": {
+        "Free": "Tam paket seçmeden önce akustik notch ve renkli gürültü içeren 3 uzun WAV parçayı $0+ ile deneyin.",
+        "AllAccess": "6 paketin tamamı tek indirmede: 68 WAV dosyası (notch, yağmur, ambiyans, renkli gürültü). Tekil değer: $40.",
+        "NotchExt": "Ses maskeleme ve odaklanmış dinleme için 4,0–12,0 kHz aralığında 17 adet 3:30 notch WAV parça.",
+        "Long": "Kesintisiz uyku veya çalışma için yağmur, ambiyans ve renkli gürültüden 1 ve 3 saatlik 5 uzun WAV.",
+        "Clinical": "Temiz çevrimdışı döngü için 4–11 kHz aralığında kesintisiz 60 saniyelik 19 notch WAV döngü.",
+        "ExtAmbient": "Uyku, odaklanma ve video için vantilatör, yağmur ve ambiyans içeren 3,5 dakikalık 9 kesintisiz döngü.",
+        "Ultimate": "Odaklanma, dinlenme ve medya projeleri için renkli gürültüden 60 saniyelik 12 kesintisiz WAV döngü.",
+        "HighFreq": "11,5 ve 12,0 kHz merkezli beyaz, yeşil ve mavi gürültüde 6 yüksek frekanslı notch WAV döngü.",
+    },
+    "ru": {
+        "Free": "Попробуйте 3 длинных несжатых WAV-трека с нотч-фильтром и цветным шумом за $0+ перед покупкой полного набора.",
+        "AllAccess": "Все 6 паков одним архивом: 68 WAV-файлов (нотч, дождь, эмбиент, цветные шумы). Цена по отдельности: $40.",
+        "NotchExt": "17 WAV-треков по 3:30 с режекторным фильтром 4,0–12,0 кГц для звукового маскирования и фокусировки.",
+        "Long": "5 длинных WAV-файлов (1 ч и 3 ч) дождя, эмбиента и цветного шума для непрерывного сна и работы.",
+        "Clinical": "19 бесшовных 60-секундных WAV-лупов с нотч-фильтром 4–11 кГц для офлайн-воспроизведения.",
+        "ExtAmbient": "9 бесшовных 3,5-минутных WAV-лупов (вентилятор, дождь, эмбиент) для сна, фокуса и видеомонтажа.",
+        "Ultimate": "12 бесшовных 60-секундных WAV-лупов цветного шума и повседневного эмбиента для отдыха и проектов.",
+        "HighFreq": "6 высокочастотных нотч-лупов на 11,5 и 12,0 кГц в белом, зелёном и синем шуме.",
+    },
+    "nl": {
+        "Free": "Probeer 3 uitgebreide ongecomprimeerde WAV-tracks met notch en kleurruis vanaf $0+ voordat je een pakket kiest.",
+        "AllAccess": "Alle 6 pakketten in één download: 68 WAV-bestanden (notch, regen, ambient, kleurruis). Losse waarde: $40.",
+        "NotchExt": "17 notch-gefilterde WAV-tracks (3:30) van 4,0 tot 12,0 kHz voor geluidsmaskering en geconcentreerd luisteren.",
+        "Long": "5 lange WAV-tracks (1 uur en 3 uur) regen, ambient en kleurruis voor ononderbroken slaap of focus.",
+        "Clinical": "19 naadloze 60-seconden WAV-loops met notchfilter (4–11 kHz) voor strakke offline loops.",
+        "ExtAmbient": "9 naadloze 3,5-minuten WAV-loops met ventilator, regen en ambient voor slaap, focus en video.",
+        "Ultimate": "12 naadloze 60-seconden WAV-loops met kleurruis en alledaags geluid voor concentratie en rust.",
+        "HighFreq": "6 hoogfrequente notch-loops rond 11,5 en 12,0 kHz in witte, groene en blauwe ruis.",
+    },
+    "el": {
+        "Free": "Δοκιμάστε 3 εκτεταμένα ασυμπίεστα κομμάτια WAV με notch και έγχρωμο θόρυβο από $0+ πριν επιλέξετε πακέτο.",
+        "AllAccess": "Και τα 6 πακέτα σε μία λήψη: 68 αρχεία WAV (notch, βροχή, ambient, έγχρωμος θόρυβος). Αξία μεμονωμένα: $40.",
+        "NotchExt": "17 κομμάτια WAV διάρκειας 3:30 με φίλτρο notch 4,0–12,0 kHz για ηχητική συγκάλυψη και εστίαση.",
+        "Long": "5 μεγάλα αρχεία WAV (1 και 3 ώρες) με βροχή, ambient και έγχρωμο θόρυβο για αδιάκοπο ύπνο ή εργασία.",
+        "Clinical": "19 αδιάκοπα loops WAV των 60 δευτερολέπτων (4–11 kHz) για καθαρή offline αναπαραγωγή.",
+        "ExtAmbient": "9 αδιάκοπα loops WAV των 3,5 λεπτών με ανεμιστήρα, βροχή και ambient για ύπνο, εστίαση και βίντεο.",
+        "Ultimate": "12 αδιάκοπα loops WAV των 60 δευτερολέπτων για συγκέντρωση, ξεκούραση και δημιουργικά έργα.",
+        "HighFreq": "6 loops WAV υψηλής συχνότητας στα 11,5 και 12,0 kHz σε λευκό, πράσινο και μπλε θόρυβο.",
+    },
+    "hi": {
+        "Free": "पूरा पैक चुनने से पहले $0+ में एकॉस्टिक नॉच और कलर नॉइज़ के 3 अनकंप्रेस्ड WAV ट्रैक आज़माएँ।",
+        "AllAccess": "सभी 6 पैक एक ही डाउनलोड में: 68 WAV फ़ाइलें (नॉच, बारिश, एम्बिएंट और कलर नॉइज़)। अलग से मूल्य: $40।",
+        "NotchExt": "साउंड मास्किंग और फ़ोकस्ड सुनने के लिए 4.0–12.0 kHz के 17 नॉच-फ़िल्टर WAV ट्रैक (3:30 प्रत्येक)।",
+        "Long": "बिना रुकावट नींद या काम के लिए बारिश, एम्बिएंट और कलर नॉइज़ के 1 और 3 घंटे के 5 लंबे WAV।",
+        "Clinical": "साफ़ ऑफ़लाइन लूपिंग के लिए 4–11 kHz के 19 सीमलेस 60-सेकंड नॉच WAV लूप।",
+        "ExtAmbient": "नींद, फ़ोकस और वीडियो के लिए पंखा, बारिश और एम्बिएंट के 9 सीमलेस 3.5-मिनट WAV लूप।",
+        "Ultimate": "एकाग्रता, आराम और मीडिया प्रोजेक्ट के लिए कलर नॉइज़ के 12 सीमलेस 60-सेकंड WAV लूप।",
+        "HighFreq": "11.5 और 12.0 kHz पर केंद्रित व्हाइट, ग्रीन और ब्लू नॉइज़ में 6 हाई-फ़्रीक्वेंसी नॉच लूप।",
+    },
+    "zh": {
+        "Free": "选购完整套装前，可先以 $0+ 试用 3 条无压缩声学陷波与彩色噪音加长 WAV 音轨。",
+        "AllAccess": "一次打包全部 6 套资源：共 68 条 WAV（陷波、雨声、氛围与彩色噪音），单买合计价值 $40。",
+        "NotchExt": "17 条覆盖 4.0–12.0 kHz 的 3 分 30 秒陷波滤波 WAV 音轨，适合声音遮蔽与专注聆听。",
+        "Long": "5 条 1 小时与 3 小时超长 WAV（雨声、氛围与彩色噪音），适合整夜睡眠或长时专注。",
+        "Clinical": "19 条覆盖 4–11 kHz 的 60 秒无缝陷波 WAV 循环，支持干净的离线循环播放。",
+        "ExtAmbient": "9 条 3.5 分钟无缝 WAV 循环（风扇、雨声、环境音），适合助眠、专注与视频剪辑。",
+        "Ultimate": "12 条 60 秒彩色噪音与日常环境音无缝循环，适合工作专注、放松与内容创作。",
+        "HighFreq": "6 条针对 11.5 与 12.0 kHz 高频段的陷波 WAV 循环（白、绿、蓝噪音）。",
+    },
+    "sv": {
+        "Free": "Prova 3 långa okomprimerade WAV-spår med akustisk notch och färgat brus från $0+ innan du väljer paket.",
+        "AllAccess": "Alla 6 paket i en nedladdning: 68 WAV-filer (notch, regn, ambient och färgat brus). Enskilt värde: $40.",
+        "NotchExt": "17 notch-filtrerade WAV-spår (3:30) över 4,0–12,0 kHz för ljudmaskering och fokuserat lyssnande.",
+        "Long": "5 långa WAV-spår (1 h och 3 h) med regn, ambient och färgat brus för oavbruten sömn eller fokus.",
+        "Clinical": "19 sömlösa 60-sekunders WAV-loopar (4–11 kHz) för ren offline-looping.",
+        "ExtAmbient": "9 sömlösa 3,5-minuters WAV-loopar med fläkt, regn och ambient för sömn, fokus och video.",
+        "Ultimate": "12 sömlösa 60-sekunders WAV-loopar med färgat brus och vardagsljud för fokus och vila.",
+        "HighFreq": "6 högfrekventa notch-loopar vid 11,5 och 12,0 kHz i vitt, grönt och blått brus.",
+    },
 }
 
-
-# --- Ecosistema: descripciones del bundle y lenguaje no médico (EN/ES) ---
-ALL_ACCESS_DESC = {'ar': 'جميع الحزم الست في باقة واحدة: 68 مقطع WAV من النوتش الصوتي والأجواء والمطر والضوضاء الملونة بسعر الباقة.',
- 'de': 'Alle 6 Pakete in einem Bundle: 68 WAV-Tracks mit akustischem Notch, Ambient, Regen und Farbrauschen zum Bundle-Preis.',
- 'el': 'Και τα 6 πακέτα σε ένα bundle: 68 κομμάτια WAV με ακουστικό notch, ambient, βροχή και έγχρωμους θορύβους σε τιμή bundle.',
- 'en': 'All 6 packs in one bundle: 68 WAV tracks of acoustic notch, ambient, rain and color noise at a bundle price.',
- 'es': 'Los 6 packs en un solo paquete: 68 pistas WAV de notch acústico, ambiente, lluvia y ruidos de color a precio de bundle.',
- 'fr': "Les 6 packs en un seul bundle : 68 pistes WAV de notch acoustique, d'ambiance, de pluie et de bruits colorés à prix réduit.",
- 'hi': 'सभी 6 पैक एक बंडल में: एकॉस्टिक नॉच, एम्बिएंट, बारिश और कलर नॉइज़ के 68 WAV ट्रैक बंडल कीमत पर।',
- 'it': 'Tutti i 6 pack in un unico bundle: 68 tracce WAV di notch acustico, ambient, pioggia e rumori colorati a prezzo scontato.',
- 'ja': '6パックすべてをまとめたバンドル。アコースティック・ノッチ、アンビエント、雨、カラーノイズの68本のWAVトラックをお得な価格で。',
- 'ko': '6개 팩을 하나로 묶은 번들: 어쿠스틱 노치, 앰비언트, 빗소리, 컬러 노이즈 WAV 트랙 68개를 번들 가격으로.',
- 'nl': 'Alle 6 packs in één bundel: 68 WAV-tracks met akoestische notch, ambient, regen en gekleurde ruis tegen bundelprijs.',
- 'pt': 'Os 6 packs em um único bundle: 68 faixas WAV de notch acústico, ambiente, chuva e ruídos coloridos com preço de pacote.',
- 'ru': 'Все 6 паков в одном наборе: 68 WAV-треков с акустическим нотч-фильтром, эмбиентом, дождём и цветными шумами по цене набора.',
- 'sv': 'Alla 6 paket i en bundle: 68 WAV-spår med akustisk notch, ambient, regn och färgat brus till bundlepris.',
- 'tr': '6 paketin tamamı tek bir pakette: akustik notch, ambient, yağmur ve renkli gürültüden oluşan 68 WAV parçası, paket fiyatıyla.',
- 'zh': '6个音频包合为一套：68条WAV音轨，涵盖声学陷波、氛围、雨声和彩色噪音，享套装价。'}
-for _lang, _txt in ALL_ACCESS_DESC.items():
-    DESC.setdefault(_lang, {})["AllAccess"] = _txt
-
-DESC["en"].update({
-    "NotchExt": "17 notch-filtered WAV tracks of 3:30 across 4.0–12.0 kHz for sound masking and focused listening.",
-    "HighFreq": "6 WAV loops with notches at 11.5 and 12.0 kHz, in white, green and blue noise, for high-frequency sound masking.",
-    "Clinical": "19 seamless 60-second notch-filtered WAV loops covering 4–11 kHz for sound masking and focused listening.",
-})
-DESC["es"].update({
-    "NotchExt": "17 pistas WAV de 3:30 con filtro notch entre 4.0 y 12.0 kHz para enmascaramiento sonoro y escucha enfocada.",
-    "HighFreq": "6 bucles WAV con muesca en 11.5 y 12.0 kHz, en ruido blanco, verde y azul, para enmascaramiento sonoro de frecuencias agudas.",
-    "Clinical": "19 bucles WAV sin cortes de 60 segundos con filtro notch entre 4 y 11 kHz para enmascaramiento sonoro y escucha enfocada.",
-})
-
-
-FREE_TAG = {'en': 'Free', 'es': 'Gratis', 'de': 'Gratis', 'fr': 'Gratuit', 'it': 'Gratis', 'pt': 'Grátis', 'ja': '無料', 'ko': '무료', 'ar': 'مجاني', 'tr': 'Ücretsiz', 'ru': 'Бесплатно', 'nl': 'Gratis', 'el': 'Δωρεάν', 'hi': 'मुफ़्त', 'zh': '免费', 'sv': 'Gratis'}
+FREE_TAG = {
+    'en': '$0+ Free', 'es': '$0+ Gratis', 'de': '$0+ Gratis', 'fr': '$0+ Gratuit',
+    'it': '$0+ Gratis', 'pt': '$0+ Grátis', 'ja': '$0+ 無料', 'ko': '$0+ 무료',
+    'ar': '$0+ مجاني', 'tr': '$0+ Ücretsiz', 'ru': '$0+ Бесплатно', 'nl': '$0+ Gratis',
+    'el': '$0+ Δωρεάν', 'hi': '$0+ मुफ़्त', 'zh': '$0+ 免费', 'sv': '$0+ Gratis'
+}
 
 
 def apply_products(T, URLS):
-    """Sobrescribe nombre/precio/descripción/URL de los productos en T y URLS (16 idiomas)."""
-    for key, (url, title, tag, _icon) in PRODUCTS.items():
+    """Sincroniza catálogo Gumroad (URL, título, precio, descripción) en los 16 idiomas."""
+    for key, (url, title, tag, _cat, _spec, _rank) in PRODUCTS.items():
         URLS["g" + key] = url
     for lang, tdict in T.items():
         d = DESC.get(lang, DESC["en"])
-        for key, (_url, title, tag, _icon) in PRODUCTS.items():
+        for key, (_url, title, tag, _cat, _spec, _rank) in PRODUCTS.items():
             tdict["p" + key] = title
-            tdict["t" + key] = tag if tag else FREE_TAG.get(lang, FREE_TAG["en"])
+            tdict["t" + key] = f"{tag} USD" if tag else FREE_TAG.get(lang, FREE_TAG["en"])
             if key in d:
                 tdict["d" + key] = d[key]
             elif ("d" + key) not in tdict:
