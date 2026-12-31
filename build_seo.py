@@ -14,7 +14,7 @@ from catalog_data import (
     KINDLE_ASIN, KINDLE_URL, LASTMOD,
     STATS_VERIFIED, APPLE_TOP_TRACKS, FREQUENCIES, YT_FEATURED,
 )
-ASSET_VER = "2026.12.31.1"
+ASSET_VER = "2026.12.31.2"
 from products_data import PRODUCTS, PRODUCT_SLUG, DESC, FREE_TAG
 from i18n_ui import UI_I18N
 from guides_content import (
@@ -245,7 +245,7 @@ def render_header(lang_code, prefix, nav_labels, cta_label, theme_label, is_guid
     return f"""    <header class="site-header">
         <div class="shell header-inner">
             <a class="brand-wordmark" href="{home_href}">
-                <img class="brand-mark" src="{prefix}assets/volpsound-logo.jpg" alt="VolpSound" width="28" height="28">
+                <img class="brand-mark" src="{prefix}assets/favicon-192.png?v={ASSET_VER}" alt="VolpSound" width="28" height="28">
                 <span>VolpSound</span>
             </a>
 
@@ -319,7 +319,7 @@ def render_packs_section(lang_code, prefix, u, sec_num):
                 <div class="featured-grid">
                     <article class="featured-card">
                         <div class="featured-media">
-                            <img src="{prefix}assets/sleep-night.jpg" alt="VolpSound Free WAV Starter Pack" loading="lazy" width="960" height="720">
+                            <img src="{prefix}assets/sleep-night.jpg?v={ASSET_VER}" alt="VolpSound Free WAV Starter Pack" loading="lazy" width="960" height="720">
                         </div>
                         <div class="featured-body">
                             <div class="card-meta-line">
@@ -340,7 +340,7 @@ def render_packs_section(lang_code, prefix, u, sec_num):
 
                     <article class="featured-card bundle-card">
                         <div class="featured-media">
-                            <img src="{prefix}assets/studio-wav.jpg" alt="VolpSound All-Access WAV Bundle" loading="lazy" width="960" height="720">
+                            <img src="{prefix}assets/studio-wav.jpg?v={ASSET_VER}" alt="VolpSound All-Access WAV Bundle" loading="lazy" width="960" height="720">
                         </div>
                         <div class="featured-body">
                             <div class="card-meta-line">
@@ -688,7 +688,7 @@ def render_footer(lang_code, prefix, u):
             <div class="footer-grid">
                 <div>
                     <a class="brand-wordmark" href="{prefix}{lang_subpath(lang_code)}">
-                        <img class="brand-mark" src="{prefix}assets/volpsound-logo.jpg" alt="VolpSound" width="28" height="28">
+                        <img class="brand-mark" src="{prefix}assets/favicon-192.png?v={ASSET_VER}" alt="VolpSound" width="28" height="28">
                         <span>VolpSound</span>
                     </a>
                     <p class="footer-brand-desc">{e(u['footerDesc'])}</p>
@@ -870,9 +870,9 @@ def render_page(lang_code, subpath):
     <meta name="twitter:title" content="{e(u['pageTitle'])}">
     <meta name="twitter:description" content="{e(u['metaDesc'])}">
     <meta name="twitter:image" content="{SITE_BASE}/assets/og-banner.jpg">
-    <link rel="preload" as="image" href="{prefix}assets/og-banner.jpg">
-    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png">
-    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
+    <link rel="preload" as="image" href="{prefix}assets/og-banner.jpg?v={ASSET_VER}">
+    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png?v={ASSET_VER}">
+    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v={ASSET_VER}">
     <link rel="manifest" href="{prefix}manifest.webmanifest">
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
@@ -900,7 +900,7 @@ def render_page(lang_code, subpath):
                         <p class="hero-note">{e(u['heroNote'])}</p>
                     </div>
                     <div class="hero-visual">
-                        <img src="{prefix}assets/og-banner.jpg" alt="VolpSound acoustic notch frequency spectrum" width="1200" height="630">
+                        <img src="{prefix}assets/og-banner.jpg?v={ASSET_VER}" alt="VolpSound — Relax. Focus. Sleep." width="1200" height="630">
                         <div class="hero-visual-scrim">
                             <div class="hero-visual-caption">{e(u['heroCap'])}</div>
                             <div class="hero-visual-title">{e(u['heroCapTitle'])}</div>
@@ -1074,8 +1074,8 @@ def render_guide_hub(lang_code):
     <meta name="twitter:title" content="{e(u['guidesHubTitle'])}">
     <meta name="twitter:description" content="{e(u['guidesHubDesc'])}">
     <meta name="twitter:image" content="{og_img}">
-    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png">
-    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png?v={ASSET_VER}">
+    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v={ASSET_VER}">
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
     <link rel="stylesheet" href="{prefix}style.css?v={ASSET_VER}">
@@ -1247,8 +1247,8 @@ def render_guide(lang_code, slug):
     <meta name="twitter:title" content="{e(g['title'])}">
     <meta name="twitter:description" content="{e(g['desc'])}">
     <meta name="twitter:image" content="{og_img}">
-    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png">
-    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="{prefix}assets/favicon-192.png?v={ASSET_VER}">
+    <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png?v={ASSET_VER}">
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
     <link rel="stylesheet" href="{prefix}style.css?v={ASSET_VER}">
