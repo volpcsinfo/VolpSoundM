@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /*.py$
 
 Sitemap: https://volpcsinfo.github.io/VolpSoundM/sitemap.xml
+

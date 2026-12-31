@@ -1,113 +1,348 @@
-// Navegación por rutas estáticas multilingües (SEO-friendly)
-(function initLanguageNavigation() {
-    const selector = document.getElementById("language-selector");
-    if (!selector) return;
+/* VolpSound Static Interactions — Pure Vanilla JS, Zero NPM */
+(function () {
+  "use strict";
 
-    selector.addEventListener("change", function (e) {
-        const targetUrl = e.target.value;
-        const selectedOption = e.target.options[e.target.selectedIndex];
-        const lang = selectedOption ? selectedOption.getAttribute("data-lang") : null;
-        if (lang) {
-            try {
-                localStorage.setItem("volpsound_lang", lang);
-            } catch (err) {}
-        }
-        if (targetUrl) {
-            window.location.href = targetUrl;
-        }
-    });
-})();
+  var html = document.documentElement;
+  var lang = (html.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
 
+  // Optional zero-cookie analytics hook (set your GoatCounter site code when ready)
+  // Example: window.VOLPSOUND_GOATCOUNTER = "https://yourcode.goatcounter.com/count";
+  function trackEvent(name, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: name, title: title || name, event: true });
+      }
+    } catch (e) {}
+  }
 
-// VolpSound Smart CTA routing (localized in 16 languages).
-// Android -> Google Play (with UTM referrer) | iOS / desktop -> Gumroad + Apple Music + YouTube.
-(function initSmartCTARouting() {
-    var SOURCE = "volpsoundm";
-    var LBL = {"en": ["Get on Google Play", "Offline Pack (Gumroad)"], "es": ["Descargar en Google Play", "Pack Offline (Gumroad)"], "de": ["Bei Google Play laden", "Offline-Pack (Gumroad)"], "fr": ["Télécharger sur Google Play", "Pack hors ligne (Gumroad)"], "it": ["Scarica su Google Play", "Pack offline (Gumroad)"], "pt": ["Baixar no Google Play", "Pacote offline (Gumroad)"], "nl": ["Downloaden op Google Play", "Offline pakket (Gumroad)"], "tr": ["Google Play’den indir", "Çevrimdışı paket (Gumroad)"], "ru": ["Скачать в Google Play", "Офлайн-пакет (Gumroad)"], "ko": ["Google Play에서 받기", "오프라인 팩 (Gumroad)"], "ja": ["Google Playで入手", "オフラインパック (Gumroad)"], "el": ["Λήψη στο Google Play", "Πακέτο Offline (Gumroad)"], "ar": ["احصل عليه من Google Play", "حزمة أوفلاين (Gumroad)"], "zh": ["在 Google Play 下载", "离线包 (Gumroad)"], "hi": ["Google Play पर पाएं", "ऑफ़लाइन पैक (Gumroad)"], "sv": ["Hämta på Google Play", "Offlinepaket (Gumroad)"]};
-    var DESK = {"en": "Offline / Desktop Pack (Gumroad)", "es": "Pack Offline / Desktop (Gumroad)", "de": "Offline-/Desktop-Pack (Gumroad)", "fr": "Pack hors ligne / Desktop (Gumroad)", "it": "Pack offline / Desktop (Gumroad)", "pt": "Pacote offline / Desktop (Gumroad)", "nl": "Offline / Desktop-pakket (Gumroad)", "tr": "Çevrimdışı / Masaüstü paket (Gumroad)", "ru": "Офлайн / Desktop-пакет (Gumroad)", "ko": "오프라인 / 데스크톱 팩 (Gumroad)", "ja": "オフライン / デスクトップパック (Gumroad)", "el": "Πακέτο Offline / Desktop (Gumroad)", "ar": "حزمة أوفلاين / سطح المكتب (Gumroad)", "zh": "离线 / 桌面包 (Gumroad)", "hi": "ऑफ़लाइन / डेस्कटॉप पैक (Gumroad)", "sv": "Offline-/skrivbordspaket (Gumroad)"};
-    var REC = {"en": "Recommended for your device", "es": "Recomendado para tu dispositivo", "de": "Empfohlen für dein Gerät", "fr": "Recommandé pour votre appareil", "it": "Consigliato per il tuo dispositivo", "pt": "Recomendado para o seu dispositivo", "nl": "Aanbevolen voor jouw apparaat", "tr": "Cihazın için önerilen", "ru": "Рекомендуем для вашего устройства", "ko": "내 기기에 추천", "ja": "お使いのデバイスにおすすめ", "el": "Προτείνεται για τη συσκευή σας", "ar": "موصى به لجهازك", "zh": "为你的设备推荐", "hi": "आपके डिवाइस के लिए अनुशंसित", "sv": "Rekommenderas för din enhet"};
-    var ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
-    var isAndroid = /android/i.test(ua);
-    var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
-    var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
-    var L = LBL[lang] || LBL.en;
-    var deskLabel = DESK[lang] || DESK.en;
-    var recLabel = REC[lang] || REC.en;
-
-    var playBase = "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp";
-    var referrer = encodeURIComponent("utm_source=" + SOURCE + "&utm_medium=web&utm_campaign=smart_cta_" + lang);
-    var playUrl = playBase + "&referrer=" + referrer;
-    var gumroadUrl = "https://volpsound.gumroad.com/?utm_source=" + SOURCE + "&utm_medium=web&utm_campaign=smart_cta_" + lang;
-    var appleUrl = "https://music.apple.com/artist/volpsound/1885946987";
-    var youtubeUrl = "https://youtube.com/@volpsound?sub_confirmation=1";
-
-    window.VOLPSOUND_SMART_CTA = {
-        device: isAndroid ? "android" : (isIOS ? "ios" : "desktop"),
-        primaryUrl: isAndroid ? playUrl : gumroadUrl,
-        secondaryUrl: isAndroid ? gumroadUrl : appleUrl,
-        youtubeUrl: youtubeUrl, playUrl: playUrl, gumroadUrl: gumroadUrl, appleUrl: appleUrl
-    };
-
-    function applyToDOM() {
-        // 1. Tag existing Google Play links with the UTM referrer
-        document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.volpcs.volptasksapp"]').forEach(function (a) {
-            if (a.href.indexOf("referrer=") === -1) a.href = playUrl;
-        });
-
-        // 2. Optional explicit hooks (data-smart-cta) keep their static text on desktop / iOS
-        if (isAndroid) {
-            document.querySelectorAll("[data-smart-cta='primary']").forEach(function (el) {
-                el.setAttribute("href", playUrl); el.textContent = L[0];
-            });
-            document.querySelectorAll("[data-smart-cta='secondary']").forEach(function (el) {
-                el.setAttribute("href", gumroadUrl); el.textContent = L[1];
-            });
-        }
-
-        // 3. Small dismissible device-aware bar
-        if (document.getElementById("volp-smart-cta-bar")) return;
-        var bar = document.createElement("div");
-        bar.id = "volp-smart-cta-bar";
-        bar.setAttribute("role", "region");
-        bar.setAttribute("aria-label", recLabel);
-        bar.style.cssText = [
-            "position:fixed", "bottom:14px", "left:50%", "transform:translateX(-50%)", "z-index:9999",
-            "display:flex", "flex-wrap:wrap", "align-items:center", "justify-content:center", "gap:8px",
-            "padding:10px 14px", "background:rgba(15,23,42,0.96)", "color:#f8fafc",
-            "border:1px solid rgba(148,163,184,0.35)", "border-radius:12px", "box-shadow:0 8px 24px rgba(0,0,0,0.35)",
-            "font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif", "font-size:13px", "max-width:94vw",
-            "backdrop-filter:blur(6px)"
-        ].join(";");
-
-        var btnPrimaryStyle = "display:inline-block;padding:6px 12px;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:700;text-decoration:none;white-space:nowrap;";
-        var btnSecStyle = "display:inline-block;padding:6px 11px;border-radius:8px;background:rgba(255,255,255,0.1);color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,0.2);white-space:nowrap;";
-        var closeStyle = "background:transparent;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:0 4px;line-height:1;";
-
-        function link(href, style, text) {
-            var a = document.createElement("a");
-            a.href = href; a.target = "_blank"; a.rel = "noopener"; a.style.cssText = style; a.textContent = text;
-            return a;
-        }
-        if (isAndroid) {
-            bar.appendChild(link(playUrl, btnPrimaryStyle, "\u25B6 " + L[0]));
-            bar.appendChild(link(gumroadUrl, btnSecStyle, L[1]));
-        } else {
-            bar.appendChild(link(gumroadUrl, btnPrimaryStyle, "\u2605 " + (isIOS ? "iOS" : "Desktop") + ": " + deskLabel));
-            bar.appendChild(link(appleUrl, btnSecStyle, "Apple Music"));
-            bar.appendChild(link(youtubeUrl, btnSecStyle, "YouTube"));
-        }
-        var closeBtn = document.createElement("button");
-        closeBtn.type = "button"; closeBtn.setAttribute("aria-label", "Close"); closeBtn.style.cssText = closeStyle;
-        closeBtn.innerHTML = "&times;";
-        closeBtn.addEventListener("click", function () { bar.remove(); });
-        bar.appendChild(closeBtn);
-        document.body.appendChild(bar);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", applyToDOM);
+  // 1. Theme toggle (Dark default, Light optional, persisted in localStorage)
+  function applyTheme(theme) {
+    if (theme === "light") {
+      html.setAttribute("data-theme", "light");
     } else {
-        applyToDOM();
+      html.removeAttribute("data-theme");
     }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+      btn.innerHTML = theme === "light"
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    });
+  }
+
+  var savedTheme = "dark";
+  try { savedTheme = localStorage.getItem("volpsound_theme") || "dark"; } catch (e) {}
+  applyTheme(savedTheme);
+
+  document.addEventListener("click", function (e) {
+    var toggle = e.target.closest("[data-theme-toggle]");
+    if (!toggle) return;
+    var next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+    try { localStorage.setItem("volpsound_theme", next); } catch (err) {}
+    applyTheme(next);
+    trackEvent("theme/" + next, "Theme " + next);
+  });
+
+  // 2. Language selector (preserves ?utm and #hash)
+  document.querySelectorAll(".lang-select").forEach(function (selector) {
+    selector.addEventListener("change", function (e) {
+      var targetUrl = e.target.value;
+      var opt = e.target.options[e.target.selectedIndex];
+      var chosenLang = opt ? opt.getAttribute("data-lang") : null;
+      if (chosenLang) {
+        try { localStorage.setItem("volpsound_lang", chosenLang); } catch (err) {}
+      }
+      if (targetUrl) {
+        window.location.href = targetUrl + window.location.search + window.location.hash;
+      }
+    });
+  });
+
+  // Footer language links also persist manual choice
+  document.querySelectorAll("a[data-lang-choice]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("volpsound_lang", a.getAttribute("data-lang-choice")); } catch (e) {}
+    });
+  });
+
+  // 3. Mobile navigation drawer
+  var menuBtn = document.getElementById("mobile-menu-btn");
+  var drawer = document.getElementById("mobile-drawer");
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", function () {
+      var open = drawer.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        drawer.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // 4. Gumroad pack category filtering
+  var filterTabs = document.querySelectorAll(".filter-tab[data-filter]");
+  var packCards = document.querySelectorAll(".pack-card[data-category]");
+  if (filterTabs.length && packCards.length) {
+    filterTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var filter = tab.getAttribute("data-filter");
+        filterTabs.forEach(function (t) {
+          t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+        });
+        packCards.forEach(function (card) {
+          var show = filter === "all" || card.getAttribute("data-category") === filter;
+          card.classList.toggle("hidden", !show);
+        });
+        trackEvent("filter/" + filter, "Pack Filter " + filter);
+      });
+    });
+  }
+
+  // 5. Outbound click tracking hook
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-track]");
+    if (a) trackEvent("click/" + a.getAttribute("data-track"), a.textContent.trim().slice(0, 60));
+  });
+
+  // 6. Interactive Frequency Finder + Safe Low-Volume Web Audio Reference Tone
+  var catalog = window.VOLPSOUND_CATALOG;
+  var finderEl = document.getElementById("freq-finder");
+  if (catalog && finderEl && Array.isArray(catalog.freqs)) {
+    var chipsWrap = document.getElementById("freq-chips");
+    var hzBig = document.getElementById("freq-selected-hz");
+    var statsLine = document.getElementById("freq-stats-line");
+    var amLink = document.getElementById("freq-am-link");
+    var ytLink = document.getElementById("freq-yt-link");
+    var ytSub = document.getElementById("freq-yt-sub");
+    var gumLink = document.getElementById("freq-gum-link");
+    var gumSub = document.getElementById("freq-gum-sub");
+    var colorWrap = document.getElementById("freq-colors-wrap");
+    var colorGrid = document.getElementById("freq-colors-grid");
+    var notchPath = document.getElementById("spectrum-notch-path");
+    var notchMarker = document.getElementById("spectrum-notch-marker");
+    var notchLabel = document.getElementById("spectrum-notch-label");
+    var toneBtn = document.getElementById("tone-toggle-btn");
+    var toneVol = document.getElementById("tone-volume-slider");
+
+    var currentHz = 6000; // #1 Apple Music revenue frequency
+    var audioCtx = null;
+    var osc = null;
+    var gainNode = null;
+    var autoStopTimer = null;
+    var isPlaying = false;
+
+    function stopTone() {
+      if (autoStopTimer) { clearTimeout(autoStopTimer); autoStopTimer = null; }
+      if (gainNode && audioCtx) {
+        try {
+          var now = audioCtx.currentTime;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+          gainNode.gain.linearRampToValueAtTime(0.0001, now + 0.12);
+        } catch (e) {}
+      }
+      var oldOsc = osc;
+      osc = null;
+      if (oldOsc) {
+        setTimeout(function () {
+          try { oldOsc.stop(); oldOsc.disconnect(); } catch (e) {}
+        }, 140);
+      }
+      isPlaying = false;
+      if (toneBtn) {
+        toneBtn.textContent = catalog.labels.play;
+        toneBtn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    function startTone(freqHz) {
+      stopTone();
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        var vol = toneVol ? (parseFloat(toneVol.value) / 100) * 0.08 : 0.03;
+        osc = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freqHz, audioCtx.currentTime);
+        gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.15);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        isPlaying = true;
+        if (toneBtn) {
+          toneBtn.textContent = catalog.labels.stop;
+          toneBtn.setAttribute("aria-pressed", "true");
+        }
+        trackEvent("tone/" + freqHz, "Tone Preview " + freqHz + "Hz");
+        // Safety auto-stop after 10 seconds
+        autoStopTimer = setTimeout(stopTone, 10000);
+      } catch (e) {
+        stopTone();
+      }
+    }
+
+    if (toneBtn) {
+      toneBtn.addEventListener("click", function () {
+        if (isPlaying) stopTone();
+        else startTone(currentHz);
+      });
+    }
+
+    if (toneVol) {
+      toneVol.addEventListener("input", function () {
+        if (isPlaying && gainNode && audioCtx) {
+          var v = (parseFloat(toneVol.value) / 100) * 0.08;
+          gainNode.gain.setTargetAtTime(v, audioCtx.currentTime, 0.04);
+        }
+      });
+    }
+
+    function drawSpectrum(hz) {
+      if (!notchPath) return;
+      // Map 4000..12000 Hz cleanly onto SVG x: 70..530
+      var t = (hz - 4000) / (12000 - 4000);
+      var cx = 70 + t * 460;
+      var w = 34;
+      var d = "M 10 38 L " + (cx - w).toFixed(1) + " 38 "
+            + "C " + (cx - w * 0.45).toFixed(1) + " 38, " + (cx - 10).toFixed(1) + " 96, " + cx.toFixed(1) + " 96 "
+            + "C " + (cx + 10).toFixed(1) + " 96, " + (cx + w * 0.45).toFixed(1) + " 38, " + (cx + w).toFixed(1) + " 38 "
+            + "L 590 38";
+      notchPath.setAttribute("d", d);
+      if (notchMarker) {
+        notchMarker.setAttribute("cx", cx.toFixed(1));
+        notchMarker.setAttribute("cy", "96");
+      }
+      if (notchLabel) {
+        notchLabel.setAttribute("x", cx.toFixed(1));
+        notchLabel.textContent = (hz / 1000).toFixed(1) + " kHz";
+      }
+    }
+
+    function selectFreq(hz) {
+      var item = catalog.freqs.find(function (f) { return f.hz === hz; }) || catalog.freqs[4];
+      currentHz = item.hz;
+
+      if (isPlaying && osc && audioCtx) {
+        osc.frequency.setTargetAtTime(currentHz, audioCtx.currentTime, 0.03);
+      }
+
+      if (chipsWrap) {
+        chipsWrap.querySelectorAll(".freq-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", Number(b.getAttribute("data-hz")) === item.hz ? "true" : "false");
+        });
+      }
+
+      if (hzBig) hzBig.textContent = item.label;
+      if (statsLine) {
+        var parts = [];
+        if (item.note && catalog.notes[item.note]) parts.push(catalog.notes[item.note]);
+        statsLine.textContent = parts.join(" · ");
+      }
+
+      if (amLink) {
+        amLink.setAttribute("href", item.am);
+        amLink.setAttribute("data-track", "apple_single_" + item.hz);
+      }
+
+      var useEs = (lang === "es");
+      var ytUrl = useEs ? item.yt_es : item.yt_en;
+      var ytDesc = useEs ? item.yt_es_label : item.yt_en_label;
+      if (ytLink) {
+        ytLink.setAttribute("href", ytUrl);
+        ytLink.setAttribute("data-track", "yt_freq_" + item.hz);
+      }
+      if (ytSub) ytSub.textContent = ytDesc;
+
+      if (gumLink) {
+        gumLink.setAttribute("href", "https://volpsound.gumroad.com/l/" + item.gumroad + "?utm_source=volpsoundm&utm_medium=freq_finder&utm_campaign=" + item.gumroad + "_" + lang);
+        gumLink.setAttribute("data-track", "gumroad_freq_" + item.hz);
+      }
+      if (gumSub) gumSub.textContent = catalog.packNames[item.gumroad] || catalog.labels.gumSub;
+
+      if (colorWrap && colorGrid) {
+        colorGrid.innerHTML = "";
+        if (item.colors && item.colors.length) {
+          colorWrap.style.display = "block";
+          item.colors.forEach(function (pair) {
+            var a = document.createElement("a");
+            a.className = "color-track-link";
+            a.href = pair[1];
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.setAttribute("data-track", "apple_color_" + pair[0].toLowerCase() + "_" + item.hz);
+            a.textContent = pair[0] + " · " + item.label;
+            colorGrid.appendChild(a);
+          });
+        } else {
+          colorWrap.style.display = "none";
+        }
+      }
+
+      drawSpectrum(item.hz);
+    }
+
+    if (chipsWrap) {
+      chipsWrap.addEventListener("click", function (e) {
+        var btn = e.target.closest(".freq-btn[data-hz]");
+        if (!btn) return;
+        selectFreq(Number(btn.getAttribute("data-hz")));
+      });
+    }
+
+    selectFreq(currentHz);
+    window.addEventListener("pagehide", stopTone);
+  }
+
+  // 7. Compact scroll-revealed device bar (never blocks arrival!)
+  (function initSmartBar() {
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem("volpsound_bar_closed") === "1"; } catch (e) {}
+    if (dismissed) return;
+
+    var bar = document.getElementById("volp-smart-cta-bar");
+    if (!bar) return;
+
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var isAndroid = /android/i.test(ua);
+    var playUrl = "https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp&referrer=" +
+      encodeURIComponent("utm_source=volpsoundm&utm_medium=web&utm_campaign=smart_bar_" + lang);
+    var freeUrl = "https://volpsound.gumroad.com/l/free-sampler?utm_source=volpsoundm&utm_medium=web&utm_campaign=smart_bar_" + lang;
+    var appleUrl = "https://music.apple.com/artist/volpsound/1885946987";
+
+    var primary = bar.querySelector("[data-smart-primary]");
+    var secondary = bar.querySelector("[data-smart-secondary]");
+    if (isAndroid) {
+      if (primary) { primary.href = playUrl; primary.textContent = primary.getAttribute("data-android-label") || "Google Play"; }
+      if (secondary) { secondary.href = freeUrl; secondary.textContent = secondary.getAttribute("data-free-label") || "Free WAV"; }
+    } else {
+      if (primary) { primary.href = freeUrl; }
+      if (secondary) { secondary.href = appleUrl; }
+    }
+
+    var closeBtn = bar.querySelector(".smart-cta-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        bar.classList.remove("visible");
+        try { sessionStorage.setItem("volpsound_bar_closed", "1"); } catch (e) {}
+      });
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        bar.classList.toggle("visible", window.scrollY > 520);
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
 })();

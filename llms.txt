@@ -1,0 +1,27 @@
+# VolpSound
+
+> Official multilingual functional audio studio by VolpSound: calibrated acoustic notch packs (4.0–12.0 kHz) in uncompressed WAV, clean Apple Music frequency singles, YouTube 10h black-screen sessions, an ad-free Android app, and 18 practical listening guides across 16 languages.
+
+Note: VolpSound provides functional audio for relaxation, focus, and sound masking. It is not a medical device and does not replace professional medical or audiological care. Always keep volume low and comfortable.
+
+## Main Hubs
+- [English Homepage](https://volpcsinfo.github.io/VolpSoundM/)
+- [Spanish Homepage](https://volpcsinfo.github.io/VolpSoundM/es/)
+- [All 18 Guides (EN)](https://volpcsinfo.github.io/VolpSoundM/guides/)
+- [Todas las 18 Guías (ES)](https://volpcsinfo.github.io/VolpSoundM/es/guides/)
+- [Free Web Tone Tools](https://volpcsinfo.github.io/utilsvolpsound/)
+- [VolpSound Ecosystem Hub](https://volpcsinfo.github.io/volpsound-hub/)
+- [Sitemap (320 URLs)](https://volpcsinfo.github.io/VolpSoundM/sitemap.xml)
+
+## Official Stores & Platforms
+- [Gumroad WAV Store](https://volpsound.gumroad.com)
+- [Free 3-WAV Starter Pack ($0+)](https://volpsound.gumroad.com/l/free-sampler)
+- [All-Access Bundle (6 packs, 68 WAVs, $19.99 USD)](https://volpsound.gumroad.com/l/all-access)
+- [Android App on Google Play (Freemium, $2.99 USD/month PRO)](https://play.google.com/store/apps/details?id=com.volpcs.volptasksapp)
+- [Kindle Guide ES: Protocolo de 7 Noches (ASIN B0HYJBZD2R, $2.99 USD)](https://www.amazon.com/dp/B0HYJBZD2R)
+- [Apple Music Artist](https://music.apple.com/artist/volpsound/1885946987)
+- [Spotify Artist](https://open.spotify.com/artist/13FTmj2I6k1Cp0mE8f2nvO)
+- [YouTube @VolpSound](https://youtube.com/@volpsound)
+
+## Contact
+- Support: volpcsinfo@gmail.com
