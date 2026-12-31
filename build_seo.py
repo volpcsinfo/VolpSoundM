@@ -14,6 +14,7 @@ from catalog_data import (
     KINDLE_ASIN, KINDLE_URL, LASTMOD,
     STATS_VERIFIED, APPLE_TOP_TRACKS, FREQUENCIES, YT_FEATURED,
 )
+ASSET_VER = "2026.12.31.1"
 from products_data import PRODUCTS, PRODUCT_SLUG, DESC, FREE_TAG
 from i18n_ui import UI_I18N
 from guides_content import (
@@ -876,7 +877,7 @@ def render_page(lang_code, subpath):
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
     {auto_lang}
-    <link rel="stylesheet" href="{prefix}style.css">
+    <link rel="stylesheet" href="{prefix}style.css?v={ASSET_VER}">
     <script type="application/ld+json">
 {json_ld}
     </script>
@@ -926,7 +927,7 @@ def render_page(lang_code, subpath):
     </aside>
 
     <script>window.VOLPSOUND_CATALOG = {json.dumps(catalog_payload, ensure_ascii=False)};</script>
-    <script src="{prefix}links.js" defer></script>
+    <script src="{prefix}links.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1077,7 +1078,7 @@ def render_guide_hub(lang_code):
     <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
-    <link rel="stylesheet" href="{prefix}style.css">
+    <link rel="stylesheet" href="{prefix}style.css?v={ASSET_VER}">
     <script type="application/ld+json">
 {json_ld}
     </script>
@@ -1102,7 +1103,7 @@ def render_guide_hub(lang_code):
     </main>
 
 {render_footer(lang_code, prefix, u)}
-    <script src="{prefix}links.js" defer></script>
+    <script src="{prefix}links.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
@@ -1250,7 +1251,7 @@ def render_guide(lang_code, slug):
     <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
     {font_link(lang_code)}
     {THEME_INIT_SCRIPT}
-    <link rel="stylesheet" href="{prefix}style.css">
+    <link rel="stylesheet" href="{prefix}style.css?v={ASSET_VER}">
     <script type="application/ld+json">
 {json_ld}
     </script>
@@ -1297,7 +1298,7 @@ def render_guide(lang_code, slug):
     </main>
 
 {render_footer(lang_code, prefix, u)}
-    <script src="{prefix}links.js" defer></script>
+    <script src="{prefix}links.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 """
