@@ -14,7 +14,7 @@ from catalog_data import (
     KINDLE_ASIN, KINDLE_URL, LASTMOD,
     STATS_VERIFIED, APPLE_TOP_TRACKS, FREQUENCIES, YT_FEATURED,
 )
-ASSET_VER = "2026.12.31.2"
+ASSET_VER = "2026.12.31.3"
 from products_data import PRODUCTS, PRODUCT_SLUG, DESC, FREE_TAG
 from i18n_ui import UI_I18N
 from guides_content import (
@@ -462,7 +462,7 @@ def render_proof_section(lang_code, u, sec_num):
         f"""<div class="bar-row">
                             <span class="bar-hz">{e(row['label'])}</span>
                             <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:{row['pct']}%"></div></div>
-                            <span class="bar-val">{row['streams']:,}</span>
+                            <span class="bar-val">#{row['rank']}</span>
                         </div>"""
         for row in APPLE_TOP_TRACKS
     )

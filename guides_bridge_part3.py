@@ -7,7 +7,7 @@ BRIDGE_PART3 = {
             "title": "6000 Hz (6 kHz) ノッチ音源ガイドとカラー | VolpSound",
             "desc": "Apple Music最多再生の6.0 kHzをピンク・ブラウン・ホワイトなど7色で比較。シングル配信と非圧縮WAVへの直接リンク。",
             "h1": "6000 Hz (6 kHz) ノッチ音源：ノイズカラーの選び方",
-            "intro": "6.0 kHzはVolpSound純周波数カタログで最多再生（Apple Music 1,647回以上）の帯域です。適切なノイズカラーと組み合わせると快適さが大きく変わります。",
+            "intro": "6.0 kHzはVolpSound純周波数カタログで最多再生（Apple Music人気）の帯域です。適切なノイズカラーと組み合わせると快適さが大きく変わります。",
             "secs": [
                 ("6.0 kHzが選ばれる理由", ["5.5〜6.5 kHz帯は高域の中でも目立ちやすく、狭いノッチ処理が活きます。"], [
                     "Apple Musicのクリーンなシングル＋7色の個別トラックを配信。",
@@ -29,7 +29,7 @@ BRIDGE_PART3 = {
             "title": "5500 Hz (5.5 kHz) ノッチ音源ガイド | VolpSound",
             "desc": "5.0 kHzと6.0 kHzの中間にあたる5.5 kHzの活用法。Apple Musicと非圧縮WAVの直接リンク付き。",
             "h1": "5500 Hz (5.5 kHz) ノッチ音源の実践ガイド",
-            "intro": "5.5 kHzはApple Musicで2番目に聴かれている帯域（1,036再生以上）です。6.0 kHzが少し高すぎると感じる方に適しています。",
+            "intro": "5.5 kHzはApple Musicで2番目に聴かれている帯域です。6.0 kHzが少し高すぎると感じる方に適しています。",
             "secs": [
                 ("隣接バンドと比べるコツ", ["5.0・5.5・6.0 kHzを低音量でゆっくり切り替えましょう。"], [
                     "トップページの17バンド検索ツールを活用。",
@@ -45,7 +45,7 @@ BRIDGE_PART3 = {
             "title": "7500 Hz (7.5 kHz) ノッチ音源と7カラー | VolpSound",
             "desc": "7.5 kHzノッチ音源を7つのノイズカラーで紹介。Apple Music個別曲・1時間夜用動画・WAVパックへ。",
             "h1": "7500 Hz (7.5 kHz) ノッチ音源：静かな夜と集中タイムに",
-            "intro": "7.5 kHzはApple Music再生トップ3（465回以上）に入る人気帯域です。",
+            "intro": "7.5 kHzはApple Music再生トップ3に入る人気帯域です。",
             "secs": [
                 ("7.5 kHzの特徴", ["繊細な高域帯のため、ピンクやブラウンと組み合わせると耳当たりが穏やかになります。"], [
                     "7色の個別曲をApple Musicで直接再生可能。",
@@ -123,9 +123,9 @@ BRIDGE_PART3 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "10時間・暗画面スリープオーディオの利点 | VolpSound",
-            "desc": "VolpSoundの総視聴時間の73%を占める8〜10時間・暗画面セッションの魅力とオフライン活用法。",
+            "desc": "一晩中まぶしくなく快適に流せる8〜10時間・暗画面セッションの魅力とオフライン活用法。",
             "h1": "10時間の暗画面オーディオでまぶしくない夜の再生を",
-            "intro": "VolpSound総視聴時間の73%は、8時間以上の暗画面セッションから生まれています。",
+            "intro": "8時間以上の暗画面セッションは、VolpSoundで特に選ばれている定番フォーマットです。",
             "secs": [
                 ("暗画面が選ばれる理由", ["画面のまぶしさ軽減、OLEDの省電力、朝まで途切れない安心感。"], [
                     "広告やスリープ停止を避けるならWAVまたはAndroidアプリが便利。",
@@ -204,7 +204,7 @@ BRIDGE_PART3 = {
             "title": "6000 Hz (6 kHz) 노치 오디오 & 컬러 가이드 | VolpSound",
             "desc": "Apple Music 최다 재생 6.0 kHz를 7가지 노이즈 컬러로 비교하세요. 개별 싱글과 무손실 WAV 링크 제공.",
             "h1": "6000 Hz (6 kHz) 노치 오디오: 알맞은 노이즈 컬러 고르기",
-            "intro": "6.0 kHz는 VolpSound 순수 주파수 카탈로그에서 가장 많이 재생된 대역(Apple Music 1,647회 이상)입니다.",
+            "intro": "6.0 kHz는 VolpSound 순수 주파수 카탈로그에서 가장 많이 재생된 대역(Apple Music 인기)입니다.",
             "secs": [
                 ("6.0 kHz가 인기 있는 이유", ["좁은 노치 필터가 해당 대역만 줄이고 나머지 대역은 자연스럽게 유지합니다."], [
                     "Apple Music 개별 싱글 + 7색 트랙 제공.",
@@ -221,7 +221,7 @@ BRIDGE_PART3 = {
             "title": "5500 Hz (5.5 kHz) 노치 오디오 가이드 | VolpSound",
             "desc": "5.0 kHz와 6.0 kHz 사이의 5.5 kHz 대역 활용법과 Apple Music·WAV 바로가기.",
             "h1": "5500 Hz (5.5 kHz) 노치 오디오 실전 가이드",
-            "intro": "5.5 kHz는 Apple Music에서 두 번째로 인기 있는 대역(1,036회 이상)입니다.",
+            "intro": "5.5 kHz는 Apple Music에서 두 번째로 인기 있는 대역입니다.",
             "secs": [("인접 대역 비교", ["5.0·5.5·6.0 kHz를 낮은 볼륨으로 번갈아 확인하세요."], ["홈의 17밴드 주파수 찾기 도구를 활용하세요."])],
             "faqs": [
                 ("번들에 포함되나요?", "네, Extended Notch 팩과 All-Access Bundle(68 WAV)에 포함됩니다."),
@@ -232,7 +232,7 @@ BRIDGE_PART3 = {
             "title": "7500 Hz (7.5 kHz) 노치 오디오 & 7컬러 | VolpSound",
             "desc": "7.5 kHz 노치 사운드를 7가지 노이즈 컬러로 감상하세요. Apple Music 및 WAV 링크 포함.",
             "h1": "7500 Hz (7.5 kHz) 노치 오디오: 고요한 밤과 집중 시간",
-            "intro": "7.5 kHz는 Apple Music 상위 3대 주파수(465회 이상)입니다.",
+            "intro": "7.5 kHz는 Apple Music 상위 3대 주파수입니다.",
             "secs": [("특징", ["핑크·브라운과 조합하면 고역이 부드럽게 정돈됩니다."], ["Apple Music 개별 트랙 및 WAV 무압축 파일 지원."])],
             "faqs": [
                 ("어떤 팩에 들어있나요?", "Extended Notch 및 All-Access Bundle에 포함됩니다."),
@@ -285,9 +285,9 @@ BRIDGE_PART3 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "10시간 블랙 스크린 수면 오디오 | VolpSound",
-            "desc": "VolpSound 총 시청 시간의 73%가 8~10시간 블랙 스크린 세션인 이유.",
+            "desc": "밤새 편안하게 듣는 8~10시간 블랙 스크린 세션이 사랑받는 이유.",
             "h1": "눈부심 없는 10시간 블랙 스크린 밤 오디오",
-            "intro": "전체 청취 시간의 73%가 8시간 이상의 어두운 화면 세션에서 나옵니다.",
+            "intro": "8시간 이상의 어두운 화면 세션은 VolpSound에서 가장 많이 선택되는 포맷입니다.",
             "secs": [("장점", ["OLED 전력 절약, 수면 방해 빛 최소화, 끊김 없는 재생."], ["광고 없이 쓰려면 WAV 또는 Android 앱을 활용하세요."])],
             "faqs": [
                 ("YouTube가 중간에 멈추는 이유는?", "배터리 최적화나 화면 잠금 제한 때문일 수 있습니다."),
@@ -348,7 +348,7 @@ BRIDGE_PART3 = {
             "title": "دليل صوت 6000 هرتز (6 kHz) وألوان الضوضاء | VolpSound",
             "desc": "استكشف تردد 6.0 kHz بسبعة ألوان ضوضاء. استمع مباشرة عبر Apple Music أو حمّل ملفات WAV غير مضغوطة.",
             "h1": "صوت Notch بتردد 6000 هرتز (6 kHz): اختيار لون الضوضاء المناسب",
-            "intro": "يُعد 6.0 kHz أكثر تردد استماعًا في مكتبة VolpSound (أكثر من 1,647 تشغيلًا على Apple Music).",
+            "intro": "يُعد 6.0 kHz أكثر تردد استماعًا في مكتبة VolpSound على Apple Music.",
             "secs": [("لماذا يُفضَّل 6.0 kHz", ["يُخفف الفلتر هذه الحزمة الدقيقة مع بقاء بقية الطيف متوازنًا."], [
                 "متوفر كإصدار فردي نظيف على Apple Music مع 7 مقاطع ملونة.",
                 "جلسة 10 ساعات بشاشة سوداء على YouTube.",
@@ -363,7 +363,7 @@ BRIDGE_PART3 = {
             "title": "دليل صوت 5500 هرتز (5.5 kHz) | VolpSound",
             "desc": "كيفية استخدام تردد 5.5 kHz ومقارنته بـ 5.0 و6.0 kHz مع روابط Apple Music وWAV.",
             "h1": "صوت Notch بتردد 5500 هرتز (5.5 kHz): دليل عملي",
-            "intro": "يحتل 5.5 kHz المرتبة الثانية على Apple Music (أكثر من 1,036 تشغيلًا).",
+            "intro": "يحتل 5.5 kHz المرتبة الثانية على Apple Music.",
             "secs": [("مقارنة الترددات القريبة", ["جرّب 5.0 و5.5 و6.0 kHz بصوت منخفض."], ["استخدم أداة اختيار الترددات التفاعلية في الصفحة الرئيسية."])],
             "faqs": [
                 ("هل يتوفر ضمن الباقة الشاملة؟", "نعم، في حزمة Extended Notch والباقة الشاملة (68 WAV)."),
@@ -374,7 +374,7 @@ BRIDGE_PART3 = {
             "title": "دليل صوت 7500 هرتز (7.5 kHz) والألوان | VolpSound",
             "desc": "اكتشف 7.5 kHz بسبعة ألوان ضوضاء على Apple Music وبصيغة WAV.",
             "h1": "صوت Notch بتردد 7500 هرتز (7.5 kHz) لأمسيات هادئة",
-            "intro": "يُعد 7.5 kHz ضمن أكثر 3 ترددات استماعًا على Apple Music (أكثر من 465 تشغيلًا).",
+            "intro": "يُعد 7.5 kHz ضمن أكثر 3 ترددات استماعًا على Apple Music.",
             "secs": [("مميزات 7.5 kHz", ["الضوضاء الوردية والبنية تلطف الحدة العالية بفعالية."], ["7 مقاطع فردية دقيقة على Apple Music."])],
             "faqs": [
                 ("أي حزمة تتضمن 7.5 kHz؟", "Extended Notch والباقة الشاملة على Gumroad."),
@@ -427,9 +427,9 @@ BRIDGE_PART3 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "صوت 10 ساعات بشاشة سوداء للنوم | VolpSound",
-            "desc": "لماذا تمثل جلسات 8–10 ساعات 73% من ساعات الاستماع في VolpSound.",
+            "desc": "لماذا يفضل المستمعون جلسات 8–10 ساعات بشاشة سوداء في VolpSound.",
             "h1": "صوت 10 ساعات بشاشة سوداء لليل هادئ دون إزعاج",
-            "intro": "تشكّل الجلسات الطويلة (8 ساعات فأكثر) 73% من إجمالي ساعات الاستماع.",
+            "intro": "تُعد الجلسات الطويلة (8 ساعات فأكثر) بشاشة سوداء من أكثر الصيغ تفضيلًا في VolpSound.",
             "secs": [("الفوائد", ["إضاءة أقل في غرفة النوم واستهلاك أقل لشاشات OLED."], ["استخدم WAV أو تطبيق Android لتفادي الإعلانات."])],
             "faqs": [
                 ("لماذا يتوقف YouTube أحيانًا؟", "بسبب توفير الطاقة أو قفل الشاشة."),
@@ -490,7 +490,7 @@ BRIDGE_PART3 = {
             "title": "6000 Hz (6 kHz) Notch Ses & Renk Rehberi | VolpSound",
             "desc": "Apple Music'te en çok dinlenen 6,0 kHz bandını 7 gürültü renginde keşfedin. Temiz tekli ve WAV bağlantıları.",
             "h1": "6000 Hz (6 kHz) Notch Ses: Doğru Gürültü Rengini Seçmek",
-            "intro": "6,0 kHz, VolpSound kataloğunun en çok dinlenen frekansıdır (Apple Music 1.647+ oynatma).",
+            "intro": "6,0 kHz, VolpSound kataloğunun en çok dinlenen frekansıdır — Apple Music.",
             "secs": [("Neden 6,0 kHz popüler?", ["Dar filtre bu bandı yumuşatırken geri kalan spektrumu korur."], [
                 "Apple Music'te 7 ayrı Renk + 6 kHz parçası.",
                 "YouTube'da 10 saat siyah ekran oturumu.",
@@ -505,7 +505,7 @@ BRIDGE_PART3 = {
             "title": "5500 Hz (5,5 kHz) Notch Ses Rehberi | VolpSound",
             "desc": "5,0 ve 6,0 kHz arasındaki 5,5 kHz bandı için pratik ipuçları ve doğrudan bağlantılar.",
             "h1": "5500 Hz (5,5 kHz) Notch Ses Pratik Rehberi",
-            "intro": "5,5 kHz, Apple Music'te en çok dinlenen ikinci frekanstır (1.036+ oynatma).",
+            "intro": "5,5 kHz, Apple Music'te en çok dinlenen ikinci frekanstır.",
             "secs": [("Komşu bantlarla karşılaştırın", ["Düşük seste 5,0, 5,5 ve 6,0 kHz arasında geçiş yapın."], ["Ana sayfadaki 17 bant seçiciyi kullanın."])],
             "faqs": [
                 ("Pakete dahil mi?", "Evet, Extended Notch ve All-Access Bundle (68 WAV) içinde."),
@@ -516,7 +516,7 @@ BRIDGE_PART3 = {
             "title": "7500 Hz (7,5 kHz) Notch Ses & 7 Renk | VolpSound",
             "desc": "7,5 kHz bandını 7 gürültü renginde dinleyin veya WAV olarak indirin.",
             "h1": "7500 Hz (7,5 kHz) Notch Ses: Sakin Akşamlar ve Odaklanma",
-            "intro": "7,5 kHz, Apple Music'te ilk üç frekans arasındadır (465+ oynatma).",
+            "intro": "7,5 kHz, Apple Music'te ilk üç frekans arasındadır.",
             "secs": [("Özellikler", ["Pembe ve kahverengi dokular yüksek tizleri yumuşatır."], ["Apple Music'te 7 ayrı parça olarak hazır."])],
             "faqs": [
                 ("Hangi pakette yer alıyor?", "Extended Notch ve All-Access Bundle paketlerinde."),
@@ -569,9 +569,9 @@ BRIDGE_PART3 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "10 Saat Siyah Ekran Uyku Sesi | VolpSound",
-            "desc": "VolpSound dinleme saatlerinin %73'ü neden 8–10 saatlik siyah ekran oturumlarından geliyor?",
+            "desc": "8–10 saatlik siyah ekran oturumları gece dinlemesi için neden en çok tercih edilen format?",
             "h1": "10 Saatlik Siyah Ekran Sesi ile Rahat Gece Oynatma",
-            "intro": "Toplam dinleme süresinin %73'ü 8 saat ve üzeri koyu ekran oturumlarından oluşur.",
+            "intro": "8 saat ve üzeri koyu ekran oturumları VolpSound'da en çok tercih edilen formatların başında gelir.",
             "secs": [("Avantajlar", ["Daha az ışık, OLED ekranlarda düşük pil tüketimi."], ["Reklamsız kullanım için WAV veya Android uygulaması önerilir."])],
             "faqs": [
                 ("YouTube neden bazen durur?", "Pil tasarrufu veya ekran kilidi sınırları videoyu duraklatabilir."),
@@ -632,7 +632,7 @@ BRIDGE_PART3 = {
             "title": "Notch-аудио 6000 Гц (6 кГц) и цвета шума | VolpSound",
             "desc": "Самая популярная частота Apple Music (6,0 кГц) в 7 цветах шума. Прямые синглы и несжатый WAV.",
             "h1": "Notch-аудио 6000 Гц (6 кГц): как выбрать цвет шума",
-            "intro": "6,0 кГц — самая прослушиваемая полоса каталога VolpSound (1 647+ прослушиваний в Apple Music).",
+            "intro": "6,0 кГц — самая прослушиваемая полоса каталога VolpSound в Apple Music.",
             "secs": [("Почему выбирают 6,0 кГц", ["Узкий фильтр смягчает эту зону, сохраняя остальной спектр."], [
                 "Чистый сингл Apple Music с 7 цветными треками.",
                 "10-часовая сессия с чёрным экраном на YouTube.",
@@ -647,7 +647,7 @@ BRIDGE_PART3 = {
             "title": "Notch-аудио 5500 Гц (5,5 кГц): руководство | VolpSound",
             "desc": "Как использовать 5,5 кГц и сравнить с 5,0 и 6,0 кГц. Прямые ссылки на Apple Music и WAV.",
             "h1": "Notch-аудио 5500 Гц (5,5 кГц): практическое руководство",
-            "intro": "5,5 кГц — вторая по популярности частота в Apple Music (1 036+ прослушиваний).",
+            "intro": "5,5 кГц — вторая по популярности частота в Apple Music.",
             "secs": [("Сравнение соседних полос", ["Переключайтесь между 5,0, 5,5 и 6,0 кГц на низкой громкости."], ["Используйте интерактивный выбор из 17 полос на главной."])],
             "faqs": [
                 ("Входит ли в бандл?", "Да, в Extended Notch и All-Access Bundle (68 WAV)."),
@@ -658,7 +658,7 @@ BRIDGE_PART3 = {
             "title": "Notch-аудио 7500 Гц (7,5 кГц) и 7 цветов | VolpSound",
             "desc": "Послушайте 7,5 кГц в 7 цветах шума в Apple Music или скачайте WAV.",
             "h1": "Notch-аудио 7500 Гц (7,5 кГц) для спокойного вечера и фокуса",
-            "intro": "7,5 кГц входит в тройку лидеров Apple Music (465+ прослушиваний).",
+            "intro": "7,5 кГц входит в тройку лидеров Apple Music.",
             "secs": [("Особенности", ["Розовый и коричневый шум смягчают высокие частоты."], ["7 отдельных треков на Apple Music и WAV без сжатия."])],
             "faqs": [
                 ("В каком паке есть 7,5 кГц?", "В Extended Notch и All-Access Bundle на Gumroad."),
@@ -711,9 +711,9 @@ BRIDGE_PART3 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "10 часов с чёрным экраном для сна | VolpSound",
-            "desc": "Почему 73% часов прослушивания VolpSound приходятся на длинные ночные сессии.",
+            "desc": "Почему слушатели VolpSound чаще выбирают длинные ночные сессии 8–10 часов с чёрным экраном.",
             "h1": "Аудио на 10 часов с чёрным экраном для спокойного сна",
-            "intro": "73% всего времени прослушивания составляют сессии 8–10 часов с тёмным экраном.",
+            "intro": "Сессии 8–10 часов с тёмным экраном — один из самых востребованных форматов VolpSound для ночи.",
             "secs": [("Плюсы", ["Минимум света, экономия OLED-батареи, ровный звук до утра."], ["Для работы без рекламы используйте WAV или Android-приложение."])],
             "faqs": [
                 ("Почему YouTube иногда останавливается?", "Экономия батареи или блокировка экрана могут ставить видео на паузу."),

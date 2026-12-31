@@ -242,8 +242,6 @@
       if (statsLine) {
         var parts = [];
         if (item.note && catalog.notes[item.note]) parts.push(catalog.notes[item.note]);
-        if (item.yt_views) parts.push("YT: " + item.yt_views.toLocaleString() + " v · " + item.yt_hours + " h");
-        if (item.am_streams) parts.push("AM: " + item.am_streams.toLocaleString() + " streams");
         statsLine.textContent = parts.join(" · ");
       }
 

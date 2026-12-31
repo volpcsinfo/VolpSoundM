@@ -7,7 +7,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 6000 Hz (6 kHz) & Couleurs | VolpSound",
             "desc": "Explorez 6,0 kHz en bruit rose, brun, blanc, bleu, vert, argent et violet. Singles Apple Music propres ou WAV sans compression.",
             "h1": "Audio Notch 6000 Hz (6 kHz) : choisir la bonne couleur de bruit",
-            "intro": "6,0 kHz est la fréquence la plus écoutée du catalogue VolpSound (1 647+ écoutes sur Apple Music). Associer un filtre notch précis à une couleur de bruit adaptée améliore nettement le confort.",
+            "intro": "6,0 kHz est la fréquence la plus écoutée du catalogue VolpSound sur Apple Music. Associer un filtre notch précis à une couleur de bruit adaptée améliore nettement le confort.",
             "secs": [
                 ("Pourquoi 6,0 kHz est si demandé", ["Cette bande se situe dans un registre aigu facile à repérer."], [
                     "Single Apple Music propre avec 7 titres exacts Couleur + 6 kHz.",
@@ -30,7 +30,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 5500 Hz (5,5 kHz) : Guide Pratique | VolpSound",
             "desc": "Utilisez 5,5 kHz pour un masquage doux. Comparez 5,0, 5,5 et 6,0 kHz et accédez directement aux singles Apple Music et packs WAV.",
             "h1": "Audio Notch 5500 Hz (5,5 kHz) : guide pratique",
-            "intro": "5,5 kHz est la 2e fréquence la plus écoutée sur Apple Music (1 036+ écoutes), idéale quand 6,0 kHz semble trop brillant.",
+            "intro": "5,5 kHz est la 2e fréquence la plus écoutée sur Apple Music, idéale quand 6,0 kHz semble trop brillant.",
             "secs": [
                 ("Comparer les bandes voisines", ["Alterner doucement entre 5,0, 5,5 et 6,0 kHz aide à choisir."], [
                     "Utilisez notre sélecteur interactif de 17 bandes.",
@@ -47,7 +47,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 7500 Hz (7,5 kHz) & Couleurs | VolpSound",
             "desc": "Découvrez 7,5 kHz dans 7 couleurs de bruit. Écoutez chaque piste sur Apple Music ou téléchargez les WAV hors ligne.",
             "h1": "Audio Notch 7500 Hz (7,5 kHz) pour soirées calmes et concentration",
-            "intro": "7,5 kHz fait partie du top 3 Apple Music de VolpSound (465+ écoutes), disponible en 7 pistes exactes Couleur + Hz.",
+            "intro": "7,5 kHz fait partie du top 3 Apple Music de VolpSound, disponible en 7 pistes exactes Couleur + Hz.",
             "secs": [
                 ("Profil sonore de 7,5 kHz", ["Une zone haute et aérienne adoucie par le bruit rose ou brun."], [
                     "Rose + 7,5 kHz pour une ambiance douce.",
@@ -131,9 +131,9 @@ BRIDGE_PART2 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "Audio 10 Heures Écran Noir pour la Nuit | VolpSound",
-            "desc": "Pourquoi 73 % des heures VolpSound proviennent de sessions de 8–10h écran noir, sans lumière vive ni coupure.",
+            "desc": "Pourquoi les sessions longues de 8–10h sur écran noir sont si appréciées la nuit, sans lumière vive ni coupure.",
             "h1": "Audio 10 heures écran noir pour des nuits sans distraction",
-            "intro": "73 % de nos heures d'écoute viennent de sessions longues de 8 à 10 heures sur écran noir.",
+            "intro": "Les sessions longues de 8 à 10 heures sur écran noir comptent parmi les formats les plus appréciés sur VolpSound.",
             "secs": [
                 ("Pourquoi éteindre l'image", ["Moins de lumière bleue, moindre consommation OLED, aucune transition lumineuse."], [
                     "Confort visuel optimal dans l'obscurité.",
@@ -222,7 +222,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 6000 Hz (6 kHz) e Colori | VolpSound",
             "desc": "Esplora 6,0 kHz in rosa, marrone, bianco, blu, verde, argento e viola. Singoli Apple Music o WAV non compressi.",
             "h1": "Audio Notch 6000 Hz (6 kHz): scegliere il colore di rumore giusto",
-            "intro": "6,0 kHz è la frequenza più ascoltata del catalogo VolpSound (1.647+ ascolti su Apple Music).",
+            "intro": "6,0 kHz è la frequenza più ascoltata del catalogo VolpSound su Apple Music.",
             "secs": [
                 ("Perché 6,0 kHz è la più richiesta", ["Una tacca stretta a 6,0 kHz lascia intatto il resto dello spettro."], [
                     "Singolo Apple Music pulito con 7 brani Colore + 6 kHz.",
@@ -244,7 +244,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 5500 Hz (5,5 kHz): Guida | VolpSound",
             "desc": "Come usare 5,5 kHz per un mascheramento morbido. Confronta con 5,0 e 6,0 kHz e apri i link Apple Music e WAV.",
             "h1": "Audio Notch 5500 Hz (5,5 kHz): guida pratica",
-            "intro": "5,5 kHz è la seconda frequenza più ascoltata su Apple Music (1.036+ ascolti).",
+            "intro": "5,5 kHz è la seconda frequenza più ascoltata su Apple Music.",
             "secs": [
                 ("Confronto tra bande vicine", ["Alterna 5,0, 5,5 e 6,0 kHz a basso volume."], [
                     "Usa il selettore interattivo a 17 bande.",
@@ -260,7 +260,7 @@ BRIDGE_PART2 = {
             "title": "Audio Notch 7500 Hz (7,5 kHz) e Colori | VolpSound",
             "desc": "Scopri 7,5 kHz in 7 colori di rumore. Ascolta su Apple Music o scarica i WAV offline.",
             "h1": "Audio Notch 7500 Hz (7,5 kHz) per sere tranquille e focus",
-            "intro": "7,5 kHz rientra tra le 3 frequenze più popolari su Apple Music (465+ ascolti).",
+            "intro": "7,5 kHz rientra tra le 3 frequenze più popolari su Apple Music.",
             "secs": [
                 ("Caratteristiche di 7,5 kHz", ["Rosa e marrone addolciscono bene la zona alta."], [
                     "7 brani esatti Colore + 7,5 kHz su Apple Music.",
@@ -339,9 +339,9 @@ BRIDGE_PART2 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "Audio 10 Ore Schermo Nero | VolpSound",
-            "desc": "Perché il 73% delle ore su VolpSound proviene da sessioni 8–10h schermo nero.",
+            "desc": "Perché le sessioni lunghe da 8–10h a schermo nero sono le preferite per la notte su VolpSound.",
             "h1": "Audio 10 ore schermo nero per notti tranquille",
-            "intro": "Il 73% delle ore di ascolto arriva da sessioni lunghe 8–10 ore su schermo scuro.",
+            "intro": "Le sessioni lunghe da 8 a 10 ore su schermo scuro sono tra i formati più scelti su VolpSound.",
             "secs": [
                 ("Vantaggi dello schermo nero", ["Meno luce blu, meno batteria OLED, nessuna interruzione visiva."], [
                     "Usa WAV offline o app Android per zero pubblicità.",
@@ -422,7 +422,7 @@ BRIDGE_PART2 = {
             "title": "Áudio Notch 6000 Hz (6 kHz) e Cores | VolpSound",
             "desc": "Explore 6,0 kHz em rosa, marrom, branco, azul, verde, prata e violeta no Apple Music ou em WAV sem compressão.",
             "h1": "Áudio Notch 6000 Hz (6 kHz): como escolher a cor de ruído ideal",
-            "intro": "6,0 kHz é a frequência mais ouvida do catálogo VolpSound (1.647+ reproduções no Apple Music).",
+            "intro": "6,0 kHz é a frequência mais ouvida do catálogo VolpSound no Apple Music.",
             "secs": [
                 ("Por que 6,0 kHz é a mais pedida", ["O filtro estreito preserva o restante do espectro."], [
                     "Single limpo no Apple Music com 7 faixas Cor + 6 kHz.",
@@ -444,7 +444,7 @@ BRIDGE_PART2 = {
             "title": "Áudio Notch 5500 Hz (5,5 kHz): Guia | VolpSound",
             "desc": "Como usar 5,5 kHz para mascaramento suave. Compare 5,0, 5,5 e 6,0 kHz e acesse links diretos.",
             "h1": "Áudio Notch 5500 Hz (5,5 kHz): guia prático",
-            "intro": "5,5 kHz é a 2ª frequência mais ouvida no Apple Music (1.036+ plays).",
+            "intro": "5,5 kHz é a 2ª frequência mais ouvida no Apple Music.",
             "secs": [
                 ("Comparando bandas vizinhas", ["Alterne entre 5,0, 5,5 e 6,0 kHz com volume baixo."], [
                     "Use o buscador interativo de 17 bandas.",
@@ -460,7 +460,7 @@ BRIDGE_PART2 = {
             "title": "Áudio Notch 7500 Hz (7,5 kHz) e Cores | VolpSound",
             "desc": "Descubra 7,5 kHz em 7 cores de ruído no Apple Music e em WAV offline.",
             "h1": "Áudio Notch 7500 Hz (7,5 kHz) para noites calmas e foco",
-            "intro": "7,5 kHz está no top 3 do Apple Music (465+ plays), com 7 faixas exatas Cor + Hz.",
+            "intro": "7,5 kHz está no top 3 do Apple Music, com 7 faixas exatas Cor + Hz.",
             "secs": [
                 ("Destaques de 7,5 kHz", ["Rosa e marrom suavizam bem os agudos altos."], [
                     "Links limpos por faixa no Apple Music.",
@@ -538,9 +538,9 @@ BRIDGE_PART2 = {
         },
         "10-hour-black-screen-sleep-audio": {
             "title": "Áudio 10 Horas Tela Preta | VolpSound",
-            "desc": "Por que 73% das horas no VolpSound vêm de sessões de 8–10h tela preta.",
+            "desc": "Por que as sessões longas de 8–10h em tela preta são as preferidas à noite no VolpSound.",
             "h1": "Áudio de 10 horas tela preta para noites sem interrupção",
-            "intro": "73% das horas ouvidas ocorrem em sessões de 8 a 10 horas com tela escura.",
+            "intro": "As sessões de 8 a 10 horas com tela escura estão entre os formatos mais escolhidos no VolpSound.",
             "secs": [
                 ("Benefícios", ["Menos brilho azul, menor consumo OLED e continuidade até de manhã."], [
                     "Use WAV offline ou o app Android para evitar anúncios.",
